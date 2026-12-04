@@ -128,7 +128,7 @@ test('add-on quantities change the live total and can file one demo request', ()
   assert.match(draft.description, /\$5,040\.00/);
   assert.match(draft.description, /\$1,152\.00/);
   assert.match(draft.description, /\$6,192\.00/);
-  assert.match(draft.description, new RegExp(NEEDS_CONFIRMATION.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  assert.match(draft.description, /Combined total/);
   assert.match(draft.description, /No payment is collected/);
   assert.equal(buildAddOnRequest({
     portalVesselName: 'Serenity',
@@ -164,23 +164,23 @@ test('sample yachts use the one basic program at the bracket rate', () => {
     }
   }
   assert.equal(priceFile.brackets.map((bracket) => bracket.rateCentsPerFoot).join(','), '5000,6000,7000');
-  assert.equal(team.demoOwners[0].name, 'Captain [Name — needs Las Olas confirmation]');
-  assert.equal(team.demoOwners[1].name, 'Mechanic [Name — needs Las Olas confirmation]');
+  assert.equal(team.demoOwners.map((owner) => owner.role).join(','), 'Captain,Mechanic');
+  assert.equal(team.OWNER_CAPTION, 'Name and photograph to come.');
+  assert.equal(priceFile.addons.some((addon) => addon.id === 'metal'), false);
+  assert.equal(priceFile.brackets.map((bracket) => bracket.label).join(' | '), '20–under 40 ft | 40–under 60 ft | 60–80 ft');
 });
 
 test('confirmation list names every placeholder the screen can show', () => {
   const md = readFileSync(new URL('../NEEDS-LAS-OLAS-CONFIRMATION.md', import.meta.url), 'utf8');
-  assert.match(md, /Needs Las Olas confirmation/);
-  assert.match(md, /To confirm with Las Olas/);
+  assert.match(md, /Name and photograph to come/);
+  assert.match(md, /20–under 40/);
+  assert.match(md, /40–under 60/);
+  assert.doesNotMatch(md, /Stainless and metal detail/);
   assert.match(md, /40–70/);
   assert.match(md, /70–98/);
   assert.match(md, /10 per month/);
   assert.match(md, /per foot, per month/);
   assert.match(md, /\$6,192/);
-  for (const owner of team.demoOwners) {
-    assert.ok(md.includes(owner.name), owner.name);
-    assert.ok(md.includes(owner.role), owner.role);
-  }
   for (const addOn of addOns) {
     assert.match(md, new RegExp(addOn.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
     assert.match(md, new RegExp(`\\$${addOn.rateCentsPerFoot / 100}`));

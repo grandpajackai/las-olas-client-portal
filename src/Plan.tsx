@@ -4,19 +4,14 @@ import type { PortalData, Vessel } from "./types";
 import { Owners } from "./Team";
 import {
   ADD_ON_MAX,
-  ADDON_CHARGE_NOTE,
   addonLineCents,
   addOns,
   BASIC_PROGRAM_NAME,
   BRACKET_EDGES,
-  BRACKET_NOTE,
   BRACKET_REASON,
   buildAddOnRequest,
   formatCents,
   includedServices,
-  NEEDS_CONFIRMATION,
-  PRICE_BASIS_NOTE,
-  pricingNotices,
   quoteLength,
   systemCheckCoverage,
   systemCheckNote,
@@ -128,21 +123,8 @@ export function Plan({
         Priced by the foot.
       </T>
       <T style={{ color: C.muted, fontSize: 14, marginTop: 10, maxWidth: 640 }}>
-        One management program. The monthly estimate follows the vessel’s
-        length. {BRACKET_NOTE}.
+        One management program. The monthly fee follows the vessel’s length.
       </T>
-      <View
-        style={{
-          alignSelf: "flex-start",
-          backgroundColor: C.amberLight,
-          borderRadius: 4,
-          paddingHorizontal: 10,
-          paddingVertical: 6,
-          marginTop: 14,
-        }}
-      >
-        <T style={{ fontSize: 12, fontFamily: "DMMedium" }}>{BRACKET_NOTE}</T>
-      </View>
 
       <View style={{ marginTop: 26, gap: 8 }}>
         <Label>Choose a vessel, or price another one</Label>
@@ -260,8 +242,10 @@ export function Plan({
         <Label>Why the brackets differ</Label>
         <T style={{ fontSize: 15, lineHeight: 24 }}>{BRACKET_REASON}</T>
         <T muted>{BRACKET_EDGES}</T>
-        <T style={{ fontFamily: "DMMedium" }}>{BRACKET_NOTE}.</T>
-        <T muted>{PRICE_BASIS_NOTE}</T>
+        <T muted>
+          Reading the rate as per month is a draft. The figures were given per
+          foot.
+        </T>
       </Card>
 
       <View style={{ marginTop: 28 }}>
@@ -272,8 +256,7 @@ export function Plan({
           Turnkey, and fully hands-free.
         </T>
         <T muted style={{ marginBottom: 14 }}>
-          The basic program includes the care below. How often the three
-          washes and two interior cleanings repeat {NEEDS_CONFIRMATION}.
+          The basic program includes the care below.
         </T>
         <Card style={{ gap: 0, paddingVertical: 8 }}>
           {includedServices.map((item, index) => (
@@ -310,13 +293,6 @@ export function Plan({
         ))}
         <T muted>{systemCheckNote}</T>
       </Card>
-      <Card style={{ marginTop: 18, gap: 12 }}>
-        <Label>Before this is a quote</Label>
-        {Object.values(pricingNotices).map((notice) => (
-          <T key={notice}>{notice}</T>
-        ))}
-      </Card>
-
       <View style={{ marginTop: 28 }}>
         <Owners />
       </View>
@@ -335,7 +311,7 @@ function QuoteCard({ quote }: { quote: ManagementQuote }) {
         gap: 8,
       }}
     >
-      <Label style={{ color: C.gold }}>Monthly estimate</Label>
+      <Label style={{ color: C.gold }}>Monthly program fee</Label>
       {quote.status === "quoted" ? (
         <>
           <T
@@ -346,13 +322,12 @@ function QuoteCard({ quote }: { quote: ManagementQuote }) {
           </T>
           <T style={{ color: "#e7f0ea", fontSize: 16 }}>{quote.formula}</T>
           <T style={{ color: "#e7f0ea" }}>
-            {quote.bracket.label} bracket · {BASIC_PROGRAM_NAME}
+            {quote.bracket.label} · {BASIC_PROGRAM_NAME}
           </T>
-          <T style={{ color: C.gold, fontFamily: "DMMedium" }}>
-            {quote.bracket.hoursDetail}
-          </T>
-          <T style={{ color: "#d5ddd8", fontSize: 13 }}>{PRICE_BASIS_NOTE}</T>
-          <T style={{ color: "#d5ddd8", fontSize: 13 }}>{BRACKET_NOTE}</T>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+            <T style={{ color: "#e7f0ea" }}>{quote.bracket.hoursDetail}</T>
+            {!quote.bracket.hoursConfirmed ? <DraftMark light /> : null}
+          </View>
         </>
       ) : quote.status === "custom" ? (
         <>
@@ -360,7 +335,6 @@ function QuoteCard({ quote }: { quote: ManagementQuote }) {
             Custom quote
           </T>
           <T style={{ color: "#e7f0ea" }}>{quote.message}</T>
-          <T style={{ color: "#d5ddd8", fontSize: 13 }}>{BRACKET_NOTE}</T>
         </>
       ) : (
         <>
@@ -399,10 +373,11 @@ function AddOnPicker({
   const totalCents = baseCents + extraCents;
   return (
     <View style={{ gap: 12 }}>
-      <Label>Add-ons</Label>
-        <T muted>
-          Tap plus or minus. {ADDON_CHARGE_NOTE} Nothing here collects a payment.
-        </T>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+        <Label>Add-ons</Label>
+        <DraftMark />
+      </View>
+      <T muted>Per foot, per visit. Tap plus or minus. Nothing here collects a payment.</T>
       {addOns.map((addOn) => {
         const quantity = quantities[addOn.id] ?? 0;
         return (
@@ -410,7 +385,7 @@ function AddOnPicker({
             <T style={{ fontFamily: "DMMedium", fontSize: 16 }}>{addOn.name}</T>
             <T muted style={{ fontSize: 13 }}>{addOn.detail}</T>
             <T style={{ fontSize: 14 }}>
-              {formatCents(addOn.rateCentsPerFoot)} / ft / visit · {NEEDS_CONFIRMATION}
+              {formatCents(addOn.rateCentsPerFoot)} / ft
             </T>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginTop: 4 }}>
               <Pressable
@@ -473,33 +448,34 @@ function AddOnPicker({
           </Card>
         );
       })}
-      <Card testID="plan-total" accessibilityLiveRegion="polite" style={{ gap: 6 }}>
-        <Label>Live total</Label>
+      <Card testID="plan-total" accessibilityLiveRegion="polite" style={{ gap: 10 }}>
         {quote.status === "quoted" ? (
           <>
-            <T muted>
-              Monthly program {formatCents(baseCents)} · selected add-ons{" "}
-              {formatCents(extraCents)}, priced per visit
-            </T>
-            <T serif style={{ fontSize: 40, lineHeight: 44 }}>
-              {formatCents(totalCents)}
-            </T>
+            <FeeLine label="Monthly program fee" amount={formatCents(baseCents)} />
+            <FeeLine label="Add-ons, per visit" amount={formatCents(extraCents)} draft />
+            <View style={{ borderTopWidth: 1, borderColor: C.line, paddingTop: 10, gap: 4 }}>
+              <Label>Combined total</Label>
+              <T serif style={{ fontSize: 40, lineHeight: 44 }}>
+                {formatCents(totalCents)}
+              </T>
+            </View>
           </>
         ) : quote.status === "custom" ? (
           <>
-            <T serif style={{ fontSize: 36, lineHeight: 40 }}>
-              Custom quote
-            </T>
-            <T>
-              Selected add-ons are listed and are not added into a dollar total.{" "}
-              {NEEDS_CONFIRMATION}.
-            </T>
+            <FeeLine label="Monthly program fee" amount="Custom quote" />
+            <FeeLine label="Add-ons, per visit" amount="Not in the total" draft />
+            <View style={{ borderTopWidth: 1, borderColor: C.line, paddingTop: 10, gap: 4 }}>
+              <Label>Combined total</Label>
+              <T serif style={{ fontSize: 36, lineHeight: 40 }}>
+                Custom quote
+              </T>
+            </View>
           </>
         ) : (
           <T>{quote.message}</T>
         )}
         <T muted style={{ fontSize: 12 }}>
-          {NEEDS_CONFIRMATION}. This preview does not collect payment.
+          This preview does not collect payment.
         </T>
         {!!error && (
           <T accessibilityRole="alert" style={{ color: C.red }}>
@@ -520,6 +496,49 @@ function AddOnPicker({
           </T>
         )}
       </Card>
+    </View>
+  );
+}
+
+function DraftMark({ light = false }: { light?: boolean }) {
+  return (
+    <T
+      style={{
+        fontSize: 11,
+        lineHeight: 16,
+        letterSpacing: 0.8,
+        color: light ? C.gold : C.goldDark,
+        fontFamily: "DMMedium",
+      }}
+    >
+      Draft
+    </T>
+  );
+}
+
+function FeeLine({
+  label,
+  amount,
+  draft = false,
+}: {
+  label: string;
+  amount: string;
+  draft?: boolean;
+}) {
+  return (
+    <View
+      style={{
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center",
+        gap: 12,
+      }}
+    >
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 8, flex: 1 }}>
+        <T>{label}</T>
+        {draft ? <DraftMark /> : null}
+      </View>
+      <T style={{ fontFamily: "DMMedium" }}>{amount}</T>
     </View>
   );
 }

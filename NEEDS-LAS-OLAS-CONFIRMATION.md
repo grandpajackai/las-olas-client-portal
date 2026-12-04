@@ -10,8 +10,8 @@ The portal uses Brandon’s 4 Dec 2026 cuts:
 
 | Length | Rate | System-check hours |
 | --- | --- | --- |
-| 20–40 ft | $50 per ft | 6 per month (stated) |
-| 40–60 ft | $60 per ft | 8 per month (stated) |
+| 20–under 40 ft | $50 per ft | 6 per month (stated) |
+| 40–under 60 ft | $60 per ft | 8 per month (stated) |
 | 60–80 ft | $70 per ft | **10 per month — demo figure** |
 
 A separate explainer in the same conversation used **20–40 / 40–70 / 70–98** and did not give dollar rates. Both cannot be the live schedule. The portal labels the ranges **To confirm with Las Olas**.
@@ -24,9 +24,9 @@ The rates were given **per linear foot**, with no billing period. This portal tr
 
 The published ranges share their edges (40 and 60 appear in two brackets). This portal prices a shared edge in the **higher** bracket, and **includes 80**:
 
-- 20 ft through 39.99 ft → $50
-- 40 ft through 59.99 ft → $60
-- 60 ft through 80 ft → $70
+- 20–under 40 ft → $50
+- 40–under 60 ft → $60
+- 60–80 ft → $70
 - Under 20 ft, or over 80 ft → **Custom quote** (no dollar total)
 
 40 ft, 60 ft, and 80 ft need a yes or a no.
@@ -67,23 +67,16 @@ These were not given. The picker uses a **per foot, per visit** demo so the tota
 | Extra bottom cleaning | $12 / ft / visit |
 | Extra interior cleaning | $7 / ft / visit |
 | Wax and polish | $18 / ft / visit |
-| Stainless and metal detail | $5 / ft / visit |
 
-Stainless and metal detail was added as a similar extra. Las Olas did not name it. Confirm the price and whether the line belongs at all.
+The picker stops at **8 of each**. That cap is a demo limit, not a business rule. The screen marks these rates once, as a draft, rather than repeating a confirmation label on every card. The $50, $60, and $70 rates, and the 6 and 8 hour figures, are shown as stated.
 
-The picker stops at **8 of each**. That cap is a demo limit, not a business rule.
-
-Example, using the shared rounding: a 72 ft yacht is $5,040 a month. Two extra exterior wash downs are 72 × $8 × 2 = $1,152. The illustrated total is **$6,192**. Add-ons on a length outside 20–80 ft are listed and are not added into a dollar total.
+Example, using the shared rounding: a 72 ft yacht has a monthly program fee of $5,040. Two extra exterior wash downs are 72 × $8 × 2 = $1,152 for that visit. The combined total is **$6,192**. That combined figure is not called a monthly fee. Add-ons on a length outside 20–80 ft are listed and are not added into a dollar total.
 
 ## Owners
 
 The portal says the owners are a captain and a mechanic. That part is the brief.
 
-Still placeholders, marked on the portraits and in the captions:
-
-- Captain [Name — needs Las Olas confirmation]
-- Mechanic [Name — needs Las Olas confirmation]
-- Both portraits are empty frames labeled PHOTO NEEDED / DEMO PLACEHOLDER. They are not photographs of people.
+The titles are Captain and Mechanic. One caption covers both: Name and photograph to come. There are no invented names and no photographs.
 
 Do not publish, until confirmed: legal names, real photos, license class, sea time, trade certificates, years in business, insurance, or a client count.
 
@@ -99,7 +92,7 @@ The previous portal offered named programs: Essential Care, Coastal Care, Comple
 - Sample accounts and report authors (Alex Morgan, Jordan Blake, Daniel Rivera, Olivia Bennett, Mia Santos) are fictional records, not the owners.
 - Requesting add-ons files a demonstration service request in Project management. It stays in this browser or on the local demo API. It does not send email, text, or payment.
 - The browser demo storage key is `las-olas.browser-demo.v2`, so an older cache does not keep the retired program names.
-- Portrait frames are drawn in the app. They use the same words as the marketing site. They are not that site’s image files.
+- Portrait frames are empty. The only caption is “Name and photograph to come.”
 
 ## Not a quote
 

@@ -20,15 +20,15 @@
   },
   "bracketConflict": {
     "status": "needs_confirmation",
-    "published": "20–40 / 40–60 / 60–80 ft",
+    "published": "20–under 40 / 40–under 60 / 60–80 ft",
     "alternateFromExplainer": "20–40 / 40–70 / 70–98 ft",
-    "pageNote": "These ranges are the ones this site uses: 20–40, 40–60, and 60–80 feet. A separate note described 20–40, 40–70, and 70–98. To confirm with Las Olas."
+    "pageNote": "These ranges match the math: 20 ft up to but not including 40, 40 up to but not including 60, and 60 through 80. A separate note described 20–40, 40–70, and 70–98. To confirm with Las Olas."
   },
   "boundary": {
     "sharedEdge": "higher",
     "topInclusive": true,
     "status": "needs_confirmation",
-    "pageNote": "On this page, a length that lands on a shared line is priced in the higher bracket. 40 ft uses the 40–60 rate. 60 ft uses the 60–80 rate. 80 ft is included. Under 20 ft, or over 80 ft, is a custom quote. That edge rule needs Las Olas confirmation."
+    "pageNote": "A length on a shared line uses the higher bracket. 40 ft is 40–under 60. 60 ft is 60–80. 80 ft is included. Under 20 ft, or over 80 ft, is a custom quote."
   },
   "calculation": {
     "lengthUnit": "linear_foot",
@@ -40,7 +40,7 @@
   "brackets": [
     {
       "id": "b-20-40",
-      "label": "20–40 ft",
+      "label": "20–under 40 ft",
       "minFt": 20,
       "maxFt": 40,
       "minInclusive": true,
@@ -54,7 +54,7 @@
     },
     {
       "id": "b-40-60",
-      "label": "40–60 ft",
+      "label": "40–under 60 ft",
       "minFt": 40,
       "maxFt": 60,
       "minInclusive": true,
@@ -105,7 +105,7 @@
     "maxQuantity": 8,
     "charge": "per_linear_foot_per_visit",
     "chargeStatus": "placeholder",
-    "chargeNote": "Demo prices are per foot, per visit. Las Olas may prefer a flat fee. Needs Las Olas confirmation."
+    "chargeNote": "Placeholder prices, per foot per visit."
   },
   "addons": [
     {
@@ -135,13 +135,6 @@
       "rateCentsPerFoot": 1800,
       "status": "placeholder",
       "blurb": "A wax and polish treatment. Not included in the basic program."
-    },
-    {
-      "id": "metal",
-      "name": "Stainless and metal detail",
-      "rateCentsPerFoot": 500,
-      "status": "placeholder",
-      "blurb": "Added here as a similar extra. Las Olas has not named this one. Needs Las Olas confirmation, including whether it belongs."
     }
   ],
   "notices": {
@@ -149,7 +142,6 @@
     "crew": "Crew support is a referral, with 24 hours' notice. Whether crew wages or a referral fee sit inside the per-foot rate was not stated.",
     "projects": "Project management is included. How far that coordination goes, and whether yard invoices sit inside the per-foot rate, was not stated.",
     "outside": "This estimate uses only the per-foot program rate and the add-ons selected here. Whether parts, tax, fuel, or yard bills sit inside that rate was not stated.",
-    "metal": "Stainless and metal detail was added as a similar extra. Las Olas did not name it. Needs Las Olas confirmation, including whether it belongs.",
     "offer": "These figures are a working draft for a conversation. They are not a quote, a contract, or an offer until Las Olas confirms them in writing."
   }
 }

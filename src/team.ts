@@ -1,26 +1,13 @@
-/** Placeholder owners. Wording matches the marketing site. Not real people. */
+/** Titles only. Names and photographs are not invented. */
+
+export const OWNER_CAPTION = "Name and photograph to come.";
 
 export interface DemoOwner {
   id: "captain" | "mechanic";
   role: "Captain" | "Mechanic";
-  name: string;
-  note: string;
-  frameLabel: string;
 }
 
 export const demoOwners: readonly DemoOwner[] = [
-  {
-    id: "captain",
-    role: "Captain",
-    name: "Captain [Name — needs Las Olas confirmation]",
-    frameLabel: "PHOTO NEEDED",
-    note: "License class, sea time, and a biography need Las Olas confirmation. This portrait is an empty frame, not a photograph of a person.",
-  },
-  {
-    id: "mechanic",
-    role: "Mechanic",
-    name: "Mechanic [Name — needs Las Olas confirmation]",
-    frameLabel: "PHOTO NEEDED",
-    note: "Trade background, certifications, and a biography need Las Olas confirmation. This portrait is an empty frame, not a photograph of a person.",
-  },
+  { id: "captain", role: "Captain" },
+  { id: "mechanic", role: "Mechanic" },
 ];

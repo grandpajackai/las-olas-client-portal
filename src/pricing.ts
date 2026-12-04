@@ -138,9 +138,7 @@ function inBracket(hundredths: number, bracket: (typeof catalog.brackets)[number
 }
 
 function hoursDetail(bracket: (typeof catalog.brackets)[number]): string {
-  const hours = `${bracket.systemCheckHoursPerMonth} hours / month`;
-  if (bracket.hoursStatus === "placeholder") return `${hours} · ${NEEDS_CONFIRMATION}`;
-  return hours;
+  return `${bracket.systemCheckHoursPerMonth} hours / month`;
 }
 
 function bracketView(bracket: (typeof catalog.brackets)[number]): BracketView {
@@ -257,14 +255,14 @@ export function buildAddOnRequest(options: {
   const moneyLines =
     quote.status === "quoted"
       ? [
-          `Basic management program: ${formatCents(quote.baseCents)} / month (${quote.bracket.label} at $${quote.bracket.ratePerFoot} / ft). ${BRACKET_NOTE}.`,
-          PRICE_BASIS_NOTE,
-          `Placeholder add-on subtotal: ${formatCents(quote.addonCents)}.`,
-          `Illustrated total: ${formatCents(quote.totalCents)} (monthly program plus these per-visit add-ons).`,
+          `Monthly program fee: ${formatCents(quote.baseCents)} (${quote.bracket.label} at $${quote.bracket.ratePerFoot} / ft).`,
+          `Add-ons, per visit: ${formatCents(quote.addonCents)}.`,
+          `Combined total: ${formatCents(quote.totalCents)}.`,
         ]
       : [
-          `Basic management program: Custom quote. ${quote.message}`,
-          "Selected add-ons are listed and are not added into a dollar total.",
+          `Monthly program fee: Custom quote. ${quote.message}`,
+          "Add-ons, per visit, are listed and are not added into a dollar total.",
+          "Combined total: Custom quote.",
         ];
   const description = [
     "Demonstration add-on request. No payment is collected and nothing is sent outside this preview.",

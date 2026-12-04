@@ -28,7 +28,6 @@ import { Plan } from "./src/Plan";
 import { Owners } from "./src/Team";
 import {
   BASIC_PROGRAM_NAME,
-  BRACKET_NOTE,
   includedServices,
   planLine,
 } from "./src/pricing";
@@ -1193,7 +1192,6 @@ function Home(ctx: Context) {
         >
           {planLine(vessel.length)}
         </T>
-        <T style={{ fontFamily: "DMMedium" }}>{BRACKET_NOTE}</T>
         <Button
           label="See the plan"
           icon="compass"
