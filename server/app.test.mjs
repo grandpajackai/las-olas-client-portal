@@ -437,7 +437,7 @@ test('management can onboard a demonstration vessel and explicitly assign an exi
   const admin = await login('admin');
   const owner = await login();
   const staff = await login('staff');
-  const body = { name: 'Windward', model: 'Princess F55', length: '55 ft', location: 'Fort Lauderdale · Demo berth', program: 'Coastal Care', image: 'detail' };
+  const body = { name: 'Windward', model: 'Princess F55', length: '55 ft', location: 'Fort Lauderdale · Demo berth', program: 'Basic management', image: 'detail' };
   assert.equal((await api('/api/admin/vessels', { method: 'POST', token: owner, body })).status, 403);
   assert.equal((await api('/api/admin/vessels', { method: 'POST', token: staff, body })).status, 403);
   const created = await api('/api/admin/vessels', { method: 'POST', token: admin, body, key: 'new-vessel-1' });

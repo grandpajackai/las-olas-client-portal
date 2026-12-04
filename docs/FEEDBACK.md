@@ -19,7 +19,7 @@ Use fictional information only. Approval buttons change the sample record; they 
 
 ## Owner walkthrough · about five minutes
 
-1. Identify the selected yacht, the next planned visit, the latest published care, and anything awaiting your decision. Describe any information you expected to see immediately but had to hunt for.
+1. Identify the selected yacht, its basic management plan and monthly estimate, the next planned visit, the latest published care, and anything awaiting your decision. Open **Your plan** (or **See the plan**) to try another length and the add-on picker. Brackets and placeholder add-on prices are labeled for confirmation. Describe any information you expected to see immediately but had to hunt for.
 2. Open a service report. Check who recorded it, when the work happened, the checklist outcomes, and what was completed. Confirm that “not checked” communicates that no condition assessment was recorded.
 3. Submit a fictional request, such as preparing the yacht for a weekend visit, then add a conversation message. Find its status and coordinator.
 4. Open an estimate, read its scope, currency/amount, and version, and make a sample decision. Determine whether you can distinguish the current version from a replaced version.

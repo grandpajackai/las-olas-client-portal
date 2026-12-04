@@ -24,6 +24,13 @@ import { LinearGradient } from "expo-linear-gradient";
 import * as ImagePicker from "expo-image-picker";
 import { usePortal } from "./src/usePortal";
 import { Access } from "./src/Access";
+import { Plan } from "./src/Plan";
+import { Owners } from "./src/Team";
+import {
+  BASIC_PROGRAM_NAME,
+  includedServices,
+  planLine,
+} from "./src/pricing";
 import {
   Attachment,
   Check,
@@ -58,6 +65,7 @@ import {
 
 type Page =
   | "Home"
+  | "Your plan"
   | "Service history"
   | "Requests"
   | "Approvals"
@@ -92,6 +100,7 @@ type Context = {
   notify: (text: string) => void;
   markDirty: (dirty: boolean) => void;
   wide: boolean;
+  selectVessel: (id: string) => void;
 };
 const photos = {
   ocean:
@@ -248,6 +257,7 @@ function PortalApp() {
     notify: (text) => setToast(api.demoMode?"Demo · "+text:text),
     markDirty: setDirty,
     wide,
+    selectVessel: setVesselId,
   };
   const isStaff = data.user.role !== "owner";
   const pendingCount = data.estimates.filter(
@@ -255,9 +265,15 @@ function PortalApp() {
       e.vesselId === vessel.id && e.status === "pending" && !e.supersededBy,
   ).length;
   const unread = data.notifications.filter((n) => !n.read).length;
+  const planNav = { page: "Your plan" as Page, icon: "compass" as IconName };
   const navItems = isStaff
-    ? [{ page: "Workspace" as Page, icon: "layers" as IconName }, ...nav]
-    : nav;
+    ? [
+        { page: "Workspace" as Page, icon: "layers" as IconName },
+        nav[0],
+        planNav,
+        ...nav.slice(1),
+      ]
+    : [nav[0], planNav, ...nav.slice(1)];
   const bottomItems: { page: Page; icon: IconName }[] = isStaff
     ? [
         { page: "Workspace", icon: "layers" },
@@ -269,7 +285,7 @@ function PortalApp() {
   const tabSelected = (target: Page) =>
     target === page ||
     (target === "More" &&
-      ["Approvals", "Schedule", "Documents", "Account"].includes(page));
+      ["Approvals", "Schedule", "Documents", "Account", "Your plan"].includes(page));
   return (
     <View style={{ flex: 1, backgroundColor: C.paper, paddingTop: insets.top }}>
       <StatusBar barStyle="dark-content" backgroundColor={C.paper} />
@@ -568,6 +584,7 @@ function PortalApp() {
             }
           >
             {page === "Home" && <Home {...ctx} />}
+            {page === "Your plan" && <Plan {...ctx} />}
             {page === "Service history" && <History {...ctx} />}
             {page === "Requests" && <Requests {...ctx} />}
             {page === "Approvals" && <Approvals {...ctx} />}
@@ -880,9 +897,12 @@ function Login({ api, wide }: { api: Portal; wide: boolean }) {
           >
             Your yacht.{"\n"}In clear view.
           </T>
-          <T muted style={{ marginTop: 15, marginBottom: 26 }}>
+          <T muted style={{ marginTop: 15 }}>
             Explore a considered way to stay connected to your vessel and the
             people caring for it.
+          </T>
+          <T style={{ marginTop: 10, marginBottom: 26, fontFamily: "DMMedium" }}>
+            The owners are a captain and a mechanic.
           </T>
           {!inviteMode && (
             <>
@@ -1163,6 +1183,21 @@ function Home(ctx: Context) {
         title="Peace of mind, on board."
         subtitle="Your yacht. Your plans. Every detail in view."
       />
+      <Card style={{ marginBottom: 16, gap: 8 }}>
+        <Label>{BASIC_PROGRAM_NAME}</Label>
+        <T
+          testID="home-plan-price"
+          serif
+          style={{ fontSize: 34, lineHeight: 38 }}
+        >
+          {planLine(vessel.length)}
+        </T>
+        <Button
+          label="See the plan"
+          icon="compass"
+          onPress={() => navigate("Your plan")}
+        />
+      </Card>
       <View style={{ flexDirection: "row", gap: 12, marginBottom: 18 }}>
         <Pressable
           accessibilityRole="button"
@@ -1250,7 +1285,7 @@ function Home(ctx: Context) {
         />
         <View style={{ padding: 22 }}>
           <Label style={{ color: C.gold, fontSize: 10,backgroundColor:"#04262de8",alignSelf:"flex-start",paddingHorizontal:8,paddingVertical:4,borderRadius:3 }}>
-            Your vessel · {vessel.program}
+            Your vessel · {BASIC_PROGRAM_NAME}
           </Label>
           <T
             serif
@@ -1281,6 +1316,15 @@ function Home(ctx: Context) {
           </View>
         </View>
       </ImageBackground>
+      <Card style={{ marginTop: 16, gap: 10 }}>
+        <Label>Included with basic management</Label>
+        {includedServices.map((item) => (
+          <T key={item}>{item}</T>
+        ))}
+      </Card>
+      <View style={{ marginTop: 22, marginBottom: 8 }}>
+        <Owners />
+      </View>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`View ${requests.length} open requests`}
@@ -1405,6 +1449,12 @@ function More(ctx: Context) {
   ).length;
   const items: { page: Page; icon: IconName; title: string; detail: string }[] =
     [
+      {
+        page: "Your plan",
+        icon: "compass",
+        title: "Your plan & estimate",
+        detail: planLine(ctx.vessel.length),
+      },
       {
         page: "Approvals",
         icon: "check-circle",
@@ -2244,6 +2294,9 @@ function Account(ctx: Context) {
         ))}
       </Card>
       <View style={{ marginTop: 25 }}>
+        <Owners />
+      </View>
+      <View style={{ marginTop: 25 }}>
         <SectionHeading title="Keep me in the loop" />
         <Card>
           {(["reports", "messages", "reminders"] as const).map((key, i) => (
@@ -2462,6 +2515,9 @@ function Workspace(ctx: Context) {
           onPress={() => open({ kind: "new-report" })}
         />
       </PageHeading>
+      <View style={{ marginBottom: 26 }}>
+        <Owners />
+      </View>
       <View
         style={{
           flexDirection: "row",
@@ -2517,6 +2573,9 @@ function Workspace(ctx: Context) {
                 </T>
                 <T muted style={{ fontSize: 10 }}>
                   {v.model} · {v.location}
+                </T>
+                <T muted style={{ fontSize: 10 }}>
+                  {planLine(v.length)}
                 </T>
                 <T muted style={{ fontSize: 10 }}>
                   {
@@ -2657,6 +2716,7 @@ function DetailContent(
             <Pressable
               key={v.id}
               accessibilityRole="button"
+              accessibilityLabel={`Select ${v.name}`}
               onPress={() => ctx.switchVessel(v.id)}
             >
               <Card
@@ -2676,7 +2736,7 @@ function DetailContent(
                     {v.name}
                   </T>
                   <T muted style={{ fontSize: 10 }}>
-                    {v.model}
+                    {v.model} · {planLine(v.length)}
                   </T>
                 </View>
                 <Icon
