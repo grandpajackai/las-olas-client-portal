@@ -1,0 +1,155 @@
+{
+  "schema": "las-olas.pricing",
+  "schemaVersion": 1,
+  "currency": "USD",
+  "program": {
+    "id": "basic-management",
+    "name": "Basic management",
+    "tagline": "One program. The whole routine. Hands-free.",
+    "summary": "A single management program, priced by the foot, for owners who want the yacht handled without a ladder of packages."
+  },
+  "labels": {
+    "confirmBrackets": "To confirm with Las Olas",
+    "needsConfirmation": "Needs Las Olas confirmation"
+  },
+  "priceBasis": {
+    "unit": "per_linear_foot_per_month",
+    "status": "assumption",
+    "statedAs": "per linear foot",
+    "pageNote": "Assumption — needs Las Olas confirmation. The rates were given per linear foot, with no billing period. This site treats each rate as per foot, per month, so a length can become a monthly estimate. If the fee is annual, seasonal, or something else, these totals are wrong."
+  },
+  "bracketConflict": {
+    "status": "needs_confirmation",
+    "published": "20–40 / 40–60 / 60–80 ft",
+    "alternateFromExplainer": "20–40 / 40–70 / 70–98 ft",
+    "pageNote": "These ranges are the ones this site uses: 20–40, 40–60, and 60–80 feet. A separate note described 20–40, 40–70, and 70–98. To confirm with Las Olas."
+  },
+  "boundary": {
+    "sharedEdge": "higher",
+    "topInclusive": true,
+    "status": "needs_confirmation",
+    "pageNote": "On this page, a length that lands on a shared line is priced in the higher bracket. 40 ft uses the 40–60 rate. 60 ft uses the 60–80 rate. 80 ft is included. Under 20 ft, or over 80 ft, is a custom quote. That edge rule needs Las Olas confirmation."
+  },
+  "calculation": {
+    "lengthUnit": "linear_foot",
+    "lengthStepHundredths": 1,
+    "money": "integer_usd_cents",
+    "formula": "monthlyCents = round(lengthHundredths * rateCentsPerFoot / 100), with integer rounding half up",
+    "mirror": "Copy this file into the client portal (grandpajackai/las-olas-client-portal). Do not keep a second set of rates. GitHub Pages may not send CORS headers, so a browser on another origin may need a copied file rather than a live fetch."
+  },
+  "brackets": [
+    {
+      "id": "b-20-40",
+      "label": "20–40 ft",
+      "minFt": 20,
+      "maxFt": 40,
+      "minInclusive": true,
+      "maxInclusive": false,
+      "rateCentsPerFoot": 5000,
+      "rateStatus": "stated",
+      "systemCheckHoursPerMonth": 6,
+      "hoursStatus": "stated",
+      "storyTitle": "Single level",
+      "story": "Mostly a single level. The work still follows the length."
+    },
+    {
+      "id": "b-40-60",
+      "label": "40–60 ft",
+      "minFt": 40,
+      "maxFt": 60,
+      "minInclusive": true,
+      "maxInclusive": false,
+      "rateCentsPerFoot": 6000,
+      "rateStatus": "stated",
+      "systemCheckHoursPerMonth": 8,
+      "hoursStatus": "stated",
+      "storyTitle": "A second level",
+      "story": "The beam opens up and a second level arrives, a flybridge or a cabin. There is more surface and more interior than the extra feet suggest."
+    },
+    {
+      "id": "b-60-80",
+      "label": "60–80 ft",
+      "minFt": 60,
+      "maxFt": 80,
+      "minInclusive": true,
+      "maxInclusive": true,
+      "rateCentsPerFoot": 7000,
+      "rateStatus": "stated",
+      "systemCheckHoursPerMonth": 10,
+      "hoursStatus": "placeholder",
+      "storyTitle": "Shared volume",
+      "story": "These yachts are close enough in beam and height to share a rate. A few more feet are not a different kind of yacht. The volume is."
+    }
+  ],
+  "included": [
+    {"id": "assessment", "name": "Onboard assessment and inspection"},
+    {"id": "app", "name": "Access to the client app"},
+    {"id": "checks", "name": "Biweekly system checks"},
+    {"id": "washes", "name": "Three exterior washes"},
+    {"id": "interior", "name": "Two interior cleanings"},
+    {"id": "bottom", "name": "Monthly bottom cleaning"},
+    {"id": "projects", "name": "Project management"},
+    {"id": "crew", "name": "On-demand crew referrals (captains, stewardesses, mates) with 24 hours' notice"},
+    {"id": "turnkey", "name": "Turnkey, fully hands-free program for the owner"}
+  ],
+  "systemCheck": {
+    "cadence": "biweekly",
+    "covers": [
+      "Breakers and equipment function",
+      "A/C strainer cleaning",
+      "Starting the engines and generator once a month"
+    ],
+    "cadenceNote": "System checks are listed as biweekly. Starting the engines and the generator is listed as once a month. How that monthly start sits inside the biweekly visits needs Las Olas confirmation."
+  },
+  "addonDefaults": {
+    "maxQuantity": 8,
+    "charge": "per_linear_foot_per_visit",
+    "chargeStatus": "placeholder",
+    "chargeNote": "Demo prices are per foot, per visit. Las Olas may prefer a flat fee. Needs Las Olas confirmation."
+  },
+  "addons": [
+    {
+      "id": "extra-wash",
+      "name": "Extra exterior wash down",
+      "rateCentsPerFoot": 800,
+      "status": "placeholder",
+      "blurb": "A wash beyond the three included in basic management."
+    },
+    {
+      "id": "extra-bottom",
+      "name": "Extra bottom cleaning",
+      "rateCentsPerFoot": 1200,
+      "status": "placeholder",
+      "blurb": "A bottom cleaning beyond the monthly one included in basic management."
+    },
+    {
+      "id": "extra-interior",
+      "name": "Extra interior cleaning",
+      "rateCentsPerFoot": 700,
+      "status": "placeholder",
+      "blurb": "An interior clean beyond the two included in basic management."
+    },
+    {
+      "id": "wax",
+      "name": "Wax and polish",
+      "rateCentsPerFoot": 1800,
+      "status": "placeholder",
+      "blurb": "A wax and polish treatment. Not included in the basic program."
+    },
+    {
+      "id": "metal",
+      "name": "Stainless and metal detail",
+      "rateCentsPerFoot": 500,
+      "status": "placeholder",
+      "blurb": "Added here as a similar extra. Las Olas has not named this one. Needs Las Olas confirmation, including whether it belongs."
+    }
+  ],
+  "notices": {
+    "inclusionsPeriod": "Three exterior washes and two interior cleanings are included. Which period they belong to — a month, a quarter, or something else — was not stated. Monthly bottom cleaning was. Whether the onboard assessment is a one-time visit or a repeating one was not stated either.",
+    "crew": "Crew support is a referral, with 24 hours' notice. Whether crew wages or a referral fee sit inside the per-foot rate was not stated.",
+    "projects": "Project management is included. How far that coordination goes, and whether yard invoices sit inside the per-foot rate, was not stated.",
+    "outside": "This estimate uses only the per-foot program rate and the add-ons selected here. Whether parts, tax, fuel, or yard bills sit inside that rate was not stated.",
+    "metal": "Stainless and metal detail was added as a similar extra. Las Olas did not name it. Needs Las Olas confirmation, including whether it belongs.",
+    "offer": "These figures are a working draft for a conversation. They are not a quote, a contract, or an offer until Las Olas confirms them in writing."
+  }
+}

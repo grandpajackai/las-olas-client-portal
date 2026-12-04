@@ -21,9 +21,9 @@ export const checklistTemplates = [
 const attachment = (id, name) => ({ id, name, kind: 'text/plain', url: `/api/documents/${id}/download` });
 export const seedRecords = {
   vessels: [
-    { id: 'vessel-serenity', name: 'Serenity', model: 'Princess Y72', length: '72 ft', location: 'Las Olas Marina · Slip C-14', image: 'ocean', lastUpdated: '2026-10-09T18:35:00.000Z', program: 'Basic Management' },
-    { id: 'vessel-solstice', name: 'Solstice', model: 'Pardo 43', length: '43 ft', location: 'Fort Lauderdale · Private dock', image: 'detail', lastUpdated: '2026-10-08T15:10:00.000Z', program: 'Basic Management' },
-    { id: 'vessel-aurora', name: 'Aurora', model: 'Viking 64 Convertible', length: '64 ft', location: 'Bahia Mar · Slip A-08', image: 'ocean', lastUpdated: '2026-10-07T17:00:00.000Z', program: 'Basic Management' },
+    { id: 'vessel-serenity', name: 'Serenity', model: 'Princess Y72', length: '72 ft', location: 'Las Olas Marina · Slip C-14', image: 'ocean', lastUpdated: '2026-10-09T18:35:00.000Z', program: 'Basic management' },
+    { id: 'vessel-solstice', name: 'Solstice', model: 'Pardo 43', length: '43 ft', location: 'Fort Lauderdale · Private dock', image: 'detail', lastUpdated: '2026-10-08T15:10:00.000Z', program: 'Basic management' },
+    { id: 'vessel-aurora', name: 'Aurora', model: 'Viking 64 Convertible', length: '64 ft', location: 'Bahia Mar · Slip A-08', image: 'ocean', lastUpdated: '2026-10-07T17:00:00.000Z', program: 'Basic management' },
   ],
   reports: [
     { id: 'report-serenity-systems', vesselId: 'vessel-serenity', title: 'Weekly systems & readiness check', category: 'Maintenance & systems', status: 'published', performedAt: '2026-10-09T13:00:00.000Z', recordedAt: '2026-10-09T18:35:00.000Z', author: 'Daniel Rivera', summary: 'Routine checks complete. A light drip was observed at the port raw-water pump; an estimate is ready for your review. These are recorded observations from this visit.', checks: [

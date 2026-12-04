@@ -1,27 +1,26 @@
-/** Demo stand-ins for the two owners. Not real names or portraits. */
-export const NEEDS_CONFIRMATION_LABEL = "needs Las Olas confirmation";
+/** Placeholder owners. Wording matches the marketing site. Not real people. */
 
 export interface DemoOwner {
   id: "captain" | "mechanic";
   role: "Captain" | "Mechanic";
   name: string;
-  initials: string;
   note: string;
+  frameLabel: string;
 }
 
 export const demoOwners: readonly DemoOwner[] = [
   {
     id: "captain",
     role: "Captain",
-    name: "Ellis Ward",
-    initials: "EW",
-    note: `Demo placeholder name and portrait · ${NEEDS_CONFIRMATION_LABEL}.`,
+    name: "Captain [Name — needs Las Olas confirmation]",
+    frameLabel: "PHOTO NEEDED",
+    note: "License class, sea time, and a biography need Las Olas confirmation. This portrait is an empty frame, not a photograph of a person.",
   },
   {
     id: "mechanic",
     role: "Mechanic",
-    name: "Riley Cho",
-    initials: "RC",
-    note: `Demo placeholder name and portrait · ${NEEDS_CONFIRMATION_LABEL}.`,
+    name: "Mechanic [Name — needs Las Olas confirmation]",
+    frameLabel: "PHOTO NEEDED",
+    note: "Trade background, certifications, and a biography need Las Olas confirmation. This portrait is an empty frame, not a photograph of a person.",
   },
 ];

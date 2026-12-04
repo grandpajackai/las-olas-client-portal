@@ -4,7 +4,8 @@ import type { PortalData, Vessel } from "./types";
 import { Owners } from "./Team";
 import {
   ADD_ON_MAX,
-  addOnCents,
+  ADDON_CHARGE_NOTE,
+  addonLineCents,
   addOns,
   BASIC_PROGRAM_NAME,
   BRACKET_EDGES,
@@ -14,8 +15,11 @@ import {
   formatCents,
   includedServices,
   NEEDS_CONFIRMATION,
+  PRICE_BASIS_NOTE,
+  pricingNotices,
   quoteLength,
   systemCheckCoverage,
+  systemCheckNote,
   type ManagementQuote,
 } from "./pricing";
 import {
@@ -64,8 +68,8 @@ export function Plan({
     setQuantities({});
     setError("");
   }, [vessel.id, vessel.length, vessel.name]);
-  const quote = quoteLength(length);
-  const extraCents = addOnCents(quantities);
+  const quote = quoteLength(length, quantities);
+  const extraCents = quote.status === "quoted" ? quote.addonCents : 0;
   const draft = buildAddOnRequest({
     portalVesselName: vessel.name,
     estimateName: name,
@@ -257,6 +261,7 @@ export function Plan({
         <T style={{ fontSize: 15, lineHeight: 24 }}>{BRACKET_REASON}</T>
         <T muted>{BRACKET_EDGES}</T>
         <T style={{ fontFamily: "DMMedium" }}>{BRACKET_NOTE}.</T>
+        <T muted>{PRICE_BASIS_NOTE}</T>
       </Card>
 
       <View style={{ marginTop: 28 }}>
@@ -303,6 +308,13 @@ export function Plan({
             <T style={{ flex: 1 }}>{item}</T>
           </View>
         ))}
+        <T muted>{systemCheckNote}</T>
+      </Card>
+      <Card style={{ marginTop: 18, gap: 12 }}>
+        <Label>Before this is a quote</Label>
+        {Object.values(pricingNotices).map((notice) => (
+          <T key={notice}>{notice}</T>
+        ))}
       </Card>
 
       <View style={{ marginTop: 28 }}>
@@ -339,6 +351,7 @@ function QuoteCard({ quote }: { quote: ManagementQuote }) {
           <T style={{ color: C.gold, fontFamily: "DMMedium" }}>
             {quote.bracket.hoursDetail}
           </T>
+          <T style={{ color: "#d5ddd8", fontSize: 13 }}>{PRICE_BASIS_NOTE}</T>
           <T style={{ color: "#d5ddd8", fontSize: 13 }}>{BRACKET_NOTE}</T>
         </>
       ) : quote.status === "custom" ? (
@@ -388,8 +401,7 @@ function AddOnPicker({
     <View style={{ gap: 12 }}>
       <Label>Add-ons</Label>
         <T muted>
-          Tap plus or minus. Each price {NEEDS_CONFIRMATION}. Nothing here
-          collects a payment.
+          Tap plus or minus. {ADDON_CHARGE_NOTE} Nothing here collects a payment.
         </T>
       {addOns.map((addOn) => {
         const quantity = quantities[addOn.id] ?? 0;
@@ -398,7 +410,7 @@ function AddOnPicker({
             <T style={{ fontFamily: "DMMedium", fontSize: 16 }}>{addOn.name}</T>
             <T muted style={{ fontSize: 13 }}>{addOn.detail}</T>
             <T style={{ fontSize: 14 }}>
-              {formatCents(addOn.unitPrice * 100)} each · {NEEDS_CONFIRMATION}
+              {formatCents(addOn.rateCentsPerFoot)} / ft / visit · {NEEDS_CONFIRMATION}
             </T>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginTop: 4 }}>
               <Pressable
@@ -451,9 +463,11 @@ function AddOnPicker({
                 <Icon name="plus" size={20} color={C.white} />
               </Pressable>
               <T style={{ flex: 1, textAlign: "right", fontFamily: "DMMedium" }}>
-                {quantity
-                  ? formatCents(quantity * addOn.unitPrice * 100)
-                  : formatCents(0)}
+                {quote.status === "quoted" && quantity
+                  ? formatCents(addonLineCents(quote.hundredths, addOn.rateCentsPerFoot, quantity))
+                  : quantity
+                    ? "Listed"
+                    : formatCents(0)}
               </T>
             </View>
           </Card>
@@ -477,7 +491,7 @@ function AddOnPicker({
               Custom quote
             </T>
             <T>
-              Plus {formatCents(extraCents)} in placeholder add-ons.{" "}
+              Selected add-ons are listed and are not added into a dollar total.{" "}
               {NEEDS_CONFIRMATION}.
             </T>
           </>
@@ -485,8 +499,7 @@ function AddOnPicker({
           <T>{quote.message}</T>
         )}
         <T muted style={{ fontSize: 12 }}>
-          Each add-on price {NEEDS_CONFIRMATION}. This preview does not collect
-          payment.
+          {NEEDS_CONFIRMATION}. This preview does not collect payment.
         </T>
         {!!error && (
           <T accessibilityRole="alert" style={{ color: C.red }}>

@@ -30,9 +30,9 @@ async function openSection(page: Page, project: string, section: 'Requests' | 'A
 test('plan calculator, add-ons, and the existing owner flows', async ({ page }, testInfo) => {
   const project = testInfo.project.name;
   await enter(page);
-  await expect(page.getByTestId('home-plan-price')).toContainText('Basic Management');
+  await expect(page.getByTestId('home-plan-price')).toContainText('Basic management');
   await expect(page.getByTestId('home-plan-price')).toContainText('$5,040.00');
-  await expect(page.getByText('Brackets to confirm with Las Olas').first()).toBeVisible();
+  await expect(page.getByText('To confirm with Las Olas').first()).toBeVisible();
   await expect(page.locator('body')).not.toContainText('Complete Management');
   await expect(page.locator('body')).not.toContainText('Coastal Care');
   await expect(page.locator('body')).not.toContainText('Sportfish Care');
@@ -41,9 +41,9 @@ test('plan calculator, add-ons, and the existing owner flows', async ({ page }, 
   await expect(page.getByText('24 hours')).toBeVisible();
   await page.screenshot({ path: `${shots}/home_plan_${project}_1440.png`.replace('_1440', project === 'mobile' ? '_390' : '_1440') });
   await page.getByTestId('owners').scrollIntoViewIfNeeded();
-  await expect(page.getByText('Ellis Ward')).toBeVisible();
-  await expect(page.getByText('Riley Cho')).toBeVisible();
-  await expect(page.getByText('needs Las Olas confirmation').first()).toBeVisible();
+  await expect(page.getByText('Captain [Name — needs Las Olas confirmation]')).toBeVisible();
+  await expect(page.getByText('Mechanic [Name — needs Las Olas confirmation]')).toBeVisible();
+  await expect(page.getByText('PHOTO NEEDED').first()).toBeVisible();
   await page.screenshot({ path: `${shots}/home_owners_${project}.png` });
 
   await page.getByRole('button', { name: 'See the plan' }).click();
@@ -54,7 +54,7 @@ test('plan calculator, add-ons, and the existing owner flows', async ({ page }, 
   await length.fill('');
   await expect(result).toContainText('Enter a length');
   await length.fill('abc');
-  await expect(result).toContainText('such as 52');
+  await expect(result).toContainText('For example, 52');
   await length.fill('20');
   await expect(result).toContainText('$1,000.00');
   await expect(result).toContainText('20–40');
@@ -69,7 +69,7 @@ test('plan calculator, add-ons, and the existing owner flows', async ({ page }, 
   await length.fill('60');
   await expect(result).toContainText('$4,200.00');
   await expect(result).toContainText('60–80');
-  await expect(result).toContainText('needs Las Olas confirmation');
+  await expect(result).toContainText('Needs Las Olas confirmation');
   await length.fill('80');
   await expect(result).toContainText('$5,600.00');
   await expect(result).toContainText('60–80');
@@ -80,13 +80,13 @@ test('plan calculator, add-ons, and the existing owner flows', async ({ page }, 
   await expect(result).toContainText('$1,025.00');
 
   await length.fill('72');
-  await page.getByRole('button', { name: 'Add one Extra exterior washdown' }).click();
-  await page.getByRole('button', { name: 'Add one Extra exterior washdown' }).click();
+  await page.getByRole('button', { name: 'Add one Extra exterior wash down' }).click();
+  await page.getByRole('button', { name: 'Add one Extra exterior wash down' }).click();
   const total = page.getByTestId('plan-total');
   await expect(total).toContainText('$5,040.00');
-  await expect(total).toContainText('$370.00');
-  await expect(total).toContainText('$5,410.00');
-  await expect(total).toContainText('needs Las Olas confirmation');
+  await expect(total).toContainText('$1,152.00');
+  await expect(total).toContainText('$6,192.00');
+  await expect(total).toContainText('Needs Las Olas confirmation');
   await result.scrollIntoViewIfNeeded();
   await page.screenshot({ path: `${shots}/plan_quote_${project}.png` });
   await total.scrollIntoViewIfNeeded();

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { webcrypto } from 'node:crypto';
 import vm from 'node:vm';
 import ts from 'typescript';
@@ -14,7 +15,13 @@ function loadSource(name, extra = {}) {
   const module = { exports: {} };
   vm.runInNewContext(compiled.get(name), {
     module, exports: module.exports, Error, Date, Intl, TextEncoder, Uint8Array, crypto: webcrypto, atob, Blob,
-    require: path => loadSource(path.replace('./', '')), ...extra,
+    require: (request) => {
+      if (request.endsWith('.json')) {
+        const file = fileURLToPath(new URL(request, new URL('../src/pricing.ts', import.meta.url)));
+        return JSON.parse(readFileSync(file, 'utf8'));
+      }
+      return loadSource(request.replace(/^\.\//, '').replace(/\.js$/, ''));
+    }, ...extra,
   }, { filename: `${name}.transpiled.cjs` });
   return module.exports;
 }

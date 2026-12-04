@@ -31,7 +31,6 @@ import {
   BRACKET_NOTE,
   includedServices,
   planLine,
-  quoteLength,
 } from "./src/pricing";
 import {
   Attachment,
