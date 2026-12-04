@@ -17,7 +17,7 @@ function run(...args) { return spawnSync(process.execPath, [scanner, ...args], {
 test('public static check accepts a minimal isolated demo and rejects a disguised SQLite file', t => {
   const path = directory(t);
   writeFileSync(join(path, 'index.html'), '<!doctype html><title>Fictional demo</title>');
-  writeFileSync(join(path, 'app.js'), 'const storage="las-olas.browser-demo.v1";');
+  writeFileSync(join(path, 'app.js'), 'const storage="las-olas.browser-demo.v2";');
   const clean = run('--static', path);
   assert.equal(clean.status, 0, clean.stderr);
   assert.match(clean.stdout, /Synthetic seed: 4 .test accounts, 3 fictional vessels/);
@@ -30,7 +30,7 @@ test('public static check accepts a minimal isolated demo and rejects a disguise
 test('public static check catches source paths, secret-shaped tokens and exposed source maps', t => {
   const path = directory(t);
   writeFileSync(join(path, 'index.html'), '<!doctype html><title>Fictional demo</title>');
-  writeFileSync(join(path, 'app.js'), `const storage="las-olas.browser-demo.v1";const fixture=${JSON.stringify('ghp_' + 'A'.repeat(40))};`);
+  writeFileSync(join(path, 'app.js'), `const storage="las-olas.browser-demo.v2";const fixture=${JSON.stringify('ghp_' + 'A'.repeat(40))};`);
   writeFileSync(join(path, 'debug.js.map'), JSON.stringify({ sourceRoot: ['', 'Users', 'demo-person', 'Private'].join('/') + '/' }));
   const result = run('--static', path);
   assert.equal(result.status, 1);
@@ -58,7 +58,7 @@ test('repository check inspects indexed content even if the working file is late
 test('public static check permits the bundled Expo icon font and rejects arbitrary dependency output', t => {
   const path=directory(t);
   writeFileSync(join(path,'index.html'),'<title>Demo</title>');
-  writeFileSync(join(path,'app.js'),'const storage="las-olas.browser-demo.v1";');
+  writeFileSync(join(path,'app.js'),'const storage="las-olas.browser-demo.v2";');
   const fonts=join(path,'assets','node_modules','@expo','vector-icons','build','vendor','react-native-vector-icons','Fonts');
   mkdirSync(fonts,{recursive:true});
   writeFileSync(join(fonts,'Feather.'+'a'.repeat(32)+'.ttf'),Buffer.from([0,1,0,0,0,1]));

@@ -76,7 +76,7 @@ function scanStatic(directory) {
       const content = readFileSync(path);
       files += 1;
       inspect(name, content, 'static');
-      if (extname(name) === '.js') { javascript += 1; browserDemoMarker ||= content.includes(Buffer.from('las-olas.browser-demo.v1')); }
+      if (extname(name) === '.js') { javascript += 1; browserDemoMarker ||= content.includes(Buffer.from('las-olas.browser-demo.v2')); }
     }
   }
   walk(directory);

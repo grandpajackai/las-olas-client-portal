@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Platform, Pressable, Switch, View } from "react-native";
 import { usePortal } from "./usePortal";
 import type { PortalData, Role, User } from "./types";
+import { BASIC_PROGRAM_NAME, BRACKET_NOTE } from "./pricing";
 import {
   Badge,
   Button,
@@ -28,13 +29,12 @@ type Invitation = {
   inviteToken?: string;
 };
 type AccessData = { users: AccessUser[]; invitations: Invitation[] };
-type VesselField = "name" | "model" | "length" | "location" | "program";
+type VesselField = "name" | "model" | "length" | "location";
 const vesselFields: { key: VesselField; label: string; limit: number }[] = [
   { key: "name", label: "Vessel name", limit: 120 },
   { key: "model", label: "Make & model", limit: 120 },
   { key: "length", label: "Length (e.g. 72 ft)", limit: 40 },
   { key: "location", label: "Berth / location", limit: 240 },
-  { key: "program", label: "Care program", limit: 120 },
 ];
 
 export function Access({
@@ -65,7 +65,6 @@ export function Access({
     model: "",
     length: "",
     location: "",
-    program: "Complete Management",
   });
   const addVessel = async () => {
     if (busy) return;
@@ -81,7 +80,11 @@ export function Access({
     try {
       await api.request(
         "/api/admin/vessels",
-        { ...Object.fromEntries(vesselFields.map(({ key }) => [key, vesselForm[key].trim()])), image: "ocean" },
+        {
+          ...Object.fromEntries(vesselFields.map(({ key }) => [key, vesselForm[key].trim()])),
+          program: BASIC_PROGRAM_NAME,
+          image: "ocean",
+        },
         "POST",
       );
       await api.refresh();
@@ -91,7 +94,6 @@ export function Access({
         model: "",
         length: "",
         location: "",
-        program: "Complete Management",
       });
       notify("Vessel created. Assign its owners and team below.");
     } catch (e) {
@@ -185,6 +187,10 @@ export function Access({
               </View>
             ),
           )}
+          <T muted style={{ fontSize: 12 }}>
+            Care program: {BASIC_PROGRAM_NAME}. Every vessel uses this one
+            program, priced by length. {BRACKET_NOTE}.
+          </T>
           <T muted style={{ fontSize: 10 }}>
             A demonstration yacht image is used until approved vessel
             photography is configured.

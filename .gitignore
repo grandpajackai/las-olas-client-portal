@@ -11,4 +11,6 @@ ios/
 android/
 
 preview-dist/
+test-results/
+playwright-report/
 .DS_Store

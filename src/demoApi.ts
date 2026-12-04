@@ -1,7 +1,8 @@
 import type { Attachment, Check, DocumentRecord, Estimate, Notification, PortalData, Report, Role, ServiceRequest, User, Vessel, Visit } from './types';
 import { checklistTemplates, DEMO_PASSWORD, demoNotifications, demoUsers, sampleDocument, seedRecords } from './demoSeed';
 
-export const DEMO_STORAGE_KEY = 'las-olas.browser-demo.v1';
+export const DEMO_STORAGE_KEY = 'las-olas.browser-demo.v2';
+const LEGACY_DEMO_STORAGE_KEYS = ['las-olas.browser-demo.v1'];
 export class DemoError extends Error {
   constructor(public readonly status: number, message: string) { super(message); this.name = 'DemoError'; }
 }
@@ -91,6 +92,9 @@ function csvCell(value: unknown): string {
 export function createDemoApi(storage: DemoStorage, clock = () => Date.now()) {
   const now = () => new Date(clock()).toISOString();
   function load(): DemoState {
+    for (const key of LEGACY_DEMO_STORAGE_KEYS) {
+      try { storage.removeItem(key); } catch { /* Older tier-program caches are discarded. */ }
+    }
     let serialized: string | null;
     try { serialized = storage.getItem(DEMO_STORAGE_KEY); } catch { return fail(507, 'Browser storage is unavailable. Allow site storage to use this interactive demo.'); }
     if (!serialized) return initialState(clock());

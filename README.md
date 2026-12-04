@@ -39,7 +39,7 @@ The deployment workflow checks the build, tests, static export, public-file guar
 
 ## Try the workflow
 
-1. Sign in as an owner, switch vessels, and open service history, requests, estimates, upcoming visits, and documents.
+1. Sign in as an owner, switch vessels, and open the plan estimate, service history, requests, work-order approvals, upcoming visits, and documents. The plan prices one basic management program by length. Brackets on that screen are still to confirm with Las Olas.
 2. Submit a request with a demonstration photo. Review an estimate's version, scope, and amount before making a decision.
 3. Sign out and use the staff account to review assigned work and prepare a service report. Use the administrator account for the review/publication step.
 4. Sign in as the owner again and inspect the published result. Use the second owner account to check that the first owner's vessel content is unavailable.

@@ -245,11 +245,13 @@ export function Badge({ status, label }: { status?: string; label?: string }) {
 export function Card({
   children,
   style,
-}: {
-  children: React.ReactNode;
-  style?: ViewStyle | ViewStyle[];
-}) {
-  return <View style={[s.card, style]}>{children}</View>;
+  ...props
+}: React.ComponentProps<typeof View>) {
+  return (
+    <View {...props} style={[s.card, style]}>
+      {children}
+    </View>
+  );
 }
 export function Divider() {
   return (

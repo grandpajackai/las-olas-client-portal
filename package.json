@@ -18,6 +18,7 @@
     "test:client": "node --test scripts/client-state.test.mjs",
     "test:api": "node --test server/*.test.mjs",
     "test:demo": "node --test scripts/demo-api.test.mjs",
+    "test:e2e": "playwright test",
     "preview:dev": "EXPO_PUBLIC_DEMO_MODE=true expo start --web --port 8082",
     "build:preview": "EXPO_PUBLIC_DEMO_MODE=true EXPO_PUBLIC_BASE_PATH=/las-olas-client-portal expo export --platform web --output-dir preview-dist && node scripts/prepare-preview.mjs"
   },
@@ -39,6 +40,7 @@
     "react-native-web": "^0.21.4"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@types/react": "^19.2.0",
     "typescript": "^5.9.3"
   },
