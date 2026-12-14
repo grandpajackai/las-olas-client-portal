@@ -20,6 +20,24 @@ export const ADDON_CHARGE_NOTE = catalog.addonDefaults.chargeNote;
 export const ADD_ON_MAX = catalog.addonDefaults.maxQuantity;
 
 export const includedServices = catalog.included.map((item) => item.name);
+export const BUDGETARY_ESTIMATE =
+  "Budgetary estimate, not a final quote. We'll call you, send a proposal, and you sign when ready.";
+export const YOUR_PACKAGE = "Your package";
+const PACKAGE_VISIT_REPORT =
+  "A visit report sent to the owner after each visit, in the app";
+export const PACKAGE_REACH_OUT = "Questions? Reach out";
+
+export function packageInclusions(hoursPerMonth: number): readonly string[] {
+  const washdowns =
+    catalog.included.find((item) => item.id === "washes")?.name ?? "Two washdowns a month";
+  return [
+    `${hoursPerMonth} system-check hours a month`,
+    washdowns,
+    PACKAGE_VISIT_REPORT,
+    PACKAGE_REACH_OUT,
+  ];
+}
+
 export const systemCheckCoverage = catalog.systemCheck.covers;
 export const systemCheckNote = catalog.systemCheck.cadenceNote;
 export const pricingNotices = catalog.notices;
@@ -152,6 +170,8 @@ function bracketView(bracket: (typeof catalog.brackets)[number]): BracketView {
   };
 }
 
+export const managementPackages = catalog.brackets.map((bracket) => bracketView(bracket));
+
 export function clampAddOnQuantity(value: number): number {
   if (!Number.isFinite(value) || value <= 0) return 0;
   return Math.min(ADD_ON_MAX, Math.floor(value));
@@ -255,7 +275,7 @@ export function buildAddOnRequest(options: {
   const moneyLines =
     quote.status === "quoted"
       ? [
-          `Monthly program fee: ${formatCents(quote.baseCents)} (${quote.bracket.label} at $${quote.bracket.ratePerFoot} / ft).`,
+          `Monthly program fee: ${formatCents(quote.baseCents)}. Your package: ${quote.bracket.label} at $${quote.bracket.ratePerFoot} per foot.`,
           `Add-ons, per visit: ${formatCents(quote.addonCents)}.`,
           `Combined total: ${formatCents(quote.totalCents)}.`,
         ]

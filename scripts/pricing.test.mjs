@@ -37,6 +37,7 @@ function load(name) {
 
 const pricing = load('pricing');
 const team = load('team');
+const inquiries = load('inquiries');
 const clientSeed = load('demoSeed').seedRecords;
 const {
   BASIC_PROGRAM_NAME,
@@ -47,6 +48,9 @@ const {
   addOnCents,
   buildAddOnRequest,
   ADD_ON_MAX,
+  packageInclusions,
+  BUDGETARY_ESTIMATE,
+  managementPackages,
   pricing: priceFile,
 } = pricing;
 
@@ -164,10 +168,31 @@ test('sample yachts use the one basic program at the bracket rate', () => {
     }
   }
   assert.equal(priceFile.brackets.map((bracket) => bracket.rateCentsPerFoot).join(','), '5000,6000,7000');
-  assert.equal(team.demoOwners.map((owner) => owner.role).join(','), 'Captain,Mechanic');
-  assert.equal(team.OWNER_CAPTION, 'Name and photograph to come.');
+  assert.equal(team.demoOwners.map((owner) => `${owner.name}:${owner.role}`).join('|'), 'Jake Marcusky:Captain|Nelson Pastor:Multi-Marine Specialist');
+  assert.match(team.demoOwners[0].bio, /USCG 100 Ton/);
+  assert.match(team.demoOwners[1].bio, /factory-certified technical proficiency/);
+  assert.equal(team.demoOwners[1].certifications.length, 4);
+  assert.doesNotMatch(JSON.stringify(team.demoOwners), /unlike management firms/i);
+  assert.doesNotMatch(JSON.stringify(team.demoOwners), /\bmechanic\b/i);
+  assert.equal(priceFile.included.find((item) => item.id === 'washes').name, 'Two washdowns a month');
+  assert.equal(priceFile.program.name, 'Basic management');
+  assert.match(priceFile.program.summary, /three packages/i);
+  assert.doesNotMatch(priceFile.program.summary, /ladder of packages/);
+  assert.doesNotMatch(priceFile.addons.find((addon) => addon.id === 'extra-wash').blurb, /three included/i);
   assert.equal(priceFile.addons.some((addon) => addon.id === 'metal'), false);
   assert.equal(priceFile.brackets.map((bracket) => bracket.label).join(' | '), '20–under 40 ft | 40–under 60 ft | 60–80 ft');
+  assert.equal(managementPackages.length, 3);
+  assert.equal(Array.from(packageInclusions(6)).join(' | '), [
+    '6 system-check hours a month',
+    'Two washdowns a month',
+    'A visit report sent to the owner after each visit, in the app',
+    'Questions? Reach out',
+  ].join(' | '));
+  assert.match(BUDGETARY_ESTIMATE, /Budgetary estimate, not a final quote/);
+  const fiftyTwo = quoteLength('52');
+  assert.equal(fiftyTwo.bracket.id, 'b-40-60');
+  assert.equal(dollars(fiftyTwo.baseCents), 3120);
+  assert.equal(fiftyTwo.formula.includes('×'), true);
 });
 
 test('confirmation list names every placeholder the screen can show', () => {
@@ -189,6 +214,58 @@ test('confirmation list names every placeholder the screen can show', () => {
   assert.match(md, /\$60/);
   assert.match(md, /\$70/);
   assert.match(md, new RegExp(BRACKET_NOTE));
+  assert.match(md, /Two washdowns a month/);
+  assert.match(md, /Jake Marcusky/);
+  assert.match(md, /Nelson Pastor/);
+  assert.match(md, /Multi-Marine Specialist/);
+  assert.match(md, /Avery Sample/);
+});
+
+test('sample inquiries use the auto-selected package and stay on this device', () => {
+  const source = readFileSync(new URL('../src/inquiries.ts', import.meta.url), 'utf8');
+  assert.doesNotMatch(source, /\bfetch\s*\(|XMLHttpRequest|https?:\/\//);
+  assert.match(source, /from "\.\/pricing"/);
+  assert.equal(inquiries.sampleInquiries.length, 3);
+  const presented = inquiries.sampleInquiries.map((item) => inquiries.presentInquiry(item));
+  for (const row of presented) {
+    assert.equal(row.sample, true);
+    assert.match(row.ownerName, /Sample/);
+    assert.match(row.packageLabel, /Your package/);
+    assert.match(row.estimate, /^\$/);
+  }
+  const byId = Object.fromEntries(presented.map((row) => [row.id, row]));
+  assert.equal(byId['sample-52'].estimate, '$3,120.00');
+  assert.match(byId['sample-52'].packageLabel, /40–under 60 ft/);
+  assert.equal(byId['sample-52'].rateLabel, '$60 per foot');
+  assert.equal(byId['sample-72'].estimate, '$5,040.00');
+  assert.match(byId['sample-72'].packageLabel, /60–80 ft/);
+  assert.equal(byId['sample-32'].estimate, '$1,600.00');
+  assert.match(byId['sample-32'].packageLabel, /20–under 40 ft/);
+});
+
+test('mechanic is not used as a title in the app', () => {
+  const skip = new Set([
+    'NEEDS-LAS-OLAS-CONFIRMATION.md',
+    'scripts/pricing.test.mjs',
+  ]);
+  const problems = [];
+  function walk(directory) {
+    for (const entry of readdirSync(directory, { withFileTypes: true })) {
+      if (['node_modules', 'preview-dist', 'qa', '.git', 'dist'].includes(entry.name)) continue;
+      const path = join(directory, entry.name);
+      if (entry.isDirectory()) {
+        walk(path);
+        continue;
+      }
+      if (!/\.(ts|tsx|mjs|js|json|md)$/.test(entry.name)) continue;
+      const rel = relative(fileURLToPath(root), path);
+      if (skip.has(rel) || rel.startsWith('e2e/')) continue;
+      const text = readFileSync(path, 'utf8');
+      if (/\bmechanic\b/i.test(text)) problems.push(rel);
+    }
+  }
+  walk(fileURLToPath(root));
+  assert.deepEqual(problems, []);
 });
 
 test('retired tier names stay out of the app source', () => {

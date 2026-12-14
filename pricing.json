@@ -6,7 +6,7 @@
     "id": "basic-management",
     "name": "Basic management",
     "tagline": "One program. The whole routine. Hands-free.",
-    "summary": "A single management program, priced by the foot, for owners who want the yacht handled without a ladder of packages."
+    "summary": "A single management program, priced by the foot, in three packages."
   },
   "labels": {
     "confirmBrackets": "To confirm with Las Olas",
@@ -85,7 +85,7 @@
     {"id": "assessment", "name": "Onboard assessment and inspection"},
     {"id": "app", "name": "Access to the client app"},
     {"id": "checks", "name": "Biweekly system checks"},
-    {"id": "washes", "name": "Three exterior washes"},
+    {"id": "washes", "name": "Two washdowns a month"},
     {"id": "interior", "name": "Two interior cleanings"},
     {"id": "bottom", "name": "Monthly bottom cleaning"},
     {"id": "projects", "name": "Project management"},
@@ -113,7 +113,7 @@
       "name": "Extra exterior wash down",
       "rateCentsPerFoot": 800,
       "status": "placeholder",
-      "blurb": "A wash beyond the three included in basic management."
+      "blurb": "A wash beyond the two washdowns a month included in basic management."
     },
     {
       "id": "extra-bottom",
@@ -138,7 +138,7 @@
     }
   ],
   "notices": {
-    "inclusionsPeriod": "Three exterior washes and two interior cleanings are included. Which period they belong to — a month, a quarter, or something else — was not stated. Monthly bottom cleaning was. Whether the onboard assessment is a one-time visit or a repeating one was not stated either.",
+    "inclusionsPeriod": "Two washdowns a month replace the earlier line, Three exterior washes. Jake’s note gave 6 system-check hours and 2 washdowns for the $50 package. The same two washdowns a month are used on the $60 and $70 packages as a working figure, and the monthly period is a working figure. Which period the two interior cleanings belong to was not stated. Monthly bottom cleaning was. Whether the onboard assessment is a one-time visit or a repeating one was not stated either.",
     "crew": "Crew support is a referral, with 24 hours' notice. Whether crew wages or a referral fee sit inside the per-foot rate was not stated.",
     "projects": "Project management is included. How far that coordination goes, and whether yard invoices sit inside the per-foot rate, was not stated.",
     "outside": "This estimate uses only the per-foot program rate and the add-ons selected here. Whether parts, tax, fuel, or yard bills sit inside that rate was not stated.",
