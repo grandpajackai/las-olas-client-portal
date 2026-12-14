@@ -12,6 +12,7 @@ import {
   formatCents,
   includedServices,
   managementPackages,
+  PACKAGE_REACH_OUT,
   packageInclusions,
   quoteLength,
   systemCheckCoverage,
@@ -362,7 +363,9 @@ function QuoteCard({
               {quote.bracket.label}
             </T>
             <T style={{ color: "#e7f0ea" }}>{BASIC_PROGRAM_NAME}</T>
-            {packageInclusions(quote.bracket.hoursPerMonth).map((item) => (
+            {packageInclusions(quote.bracket.hoursPerMonth)
+              .filter((item) => item !== PACKAGE_REACH_OUT)
+              .map((item) => (
               <View key={item} style={{ flexDirection: "row", gap: 8, alignItems: "flex-start" }}>
                 <Icon name="check" size={16} color={C.gold} />
                 <T style={{ color: "#e7f0ea", flex: 1 }}>{item}</T>

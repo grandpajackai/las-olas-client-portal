@@ -9,14 +9,13 @@ import catalog from "../pricing.json";
 export const pricing = catalog;
 
 export const BASIC_PROGRAM_NAME = catalog.program.name;
-export const BRACKET_NOTE = catalog.labels.confirmBrackets;
-export const NEEDS_CONFIRMATION = catalog.labels.needsConfirmation;
-export const PRICE_BASIS_NOTE = catalog.priceBasis.pageNote;
-export const BRACKET_EDGES = catalog.boundary.pageNote;
+/** Staff-facing note. The shared price file does not carry review labels. */
+export const BRACKET_NOTE = "To confirm with Las Olas";
 export const BRACKET_REASON = catalog.brackets
   .map((bracket) => `${bracket.storyTitle}. ${bracket.story}`)
   .join(" ");
-export const ADDON_CHARGE_NOTE = catalog.addonDefaults.chargeNote;
+/** Shown on a filed add-on request. The shared file marks add-on rates as placeholders. */
+export const ADDON_CHARGE_NOTE = "Placeholder prices, per foot per visit.";
 export const ADD_ON_MAX = catalog.addonDefaults.maxQuantity;
 
 export const includedServices = catalog.included.map((item) => item.name);
@@ -39,8 +38,8 @@ export function packageInclusions(hoursPerMonth: number): readonly string[] {
 }
 
 export const systemCheckCoverage = catalog.systemCheck.covers;
-export const systemCheckNote = catalog.systemCheck.cadenceNote;
-export const pricingNotices = catalog.notices;
+export const systemCheckNote =
+  "System checks are listed as biweekly. Starting the engines and the generator is listed as once a month. How that monthly start sits inside the biweekly visits needs Las Olas confirmation.";
 
 export interface AddOn {
   id: string;
@@ -205,7 +204,7 @@ export function quoteLength(input: string, quantities: Record<string, number> = 
       status: "custom",
       feetLabel,
       lengthLabel,
-      message: `Custom quote. Published brackets cover ${first.minFt}–${last.maxFt} ft. Lengths outside that span are quoted individually.`,
+      message: `Custom quote. Our packages cover ${first.minFt}–${last.maxFt} ft. Lengths outside that span are quoted individually.`,
     };
   }
   const baseCents = divRound100(parsed.hundredths * bracket.rateCentsPerFoot);

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath as nodeFileURLToPath } from 'node:url';
@@ -42,7 +43,6 @@ const clientSeed = load('demoSeed').seedRecords;
 const {
   BASIC_PROGRAM_NAME,
   BRACKET_NOTE,
-  NEEDS_CONFIRMATION,
   addOns,
   quoteLength,
   addOnCents,
@@ -91,7 +91,8 @@ test('out-of-range lengths are a custom quote and blank or junk lengths are not 
   for (const input of ['81', '80.1', '19.9', '100', '15 ft']) {
     const quote = quoteLength(input);
     assert.equal(quote.status, 'custom', input);
-    assert.match(quote.message, /custom quote/i);
+    assert.match(quote.message, /Our packages cover 20–80 ft/);
+    assert.doesNotMatch(quote.message, /Published brackets/);
     assert.equal(quote.baseCents, undefined);
   }
   assert.equal(quoteLength('0').status, 'invalid');
@@ -150,6 +151,15 @@ test('add-on quantities change the live total and can file one demo request', ()
   assert.match(custom.description, /not added into a dollar total/);
   assert.match(custom.description, /Longshot/);
   assert.match(custom.title, /Longshot/);
+});
+
+test('pricing.json matches the shared website file byte for byte', () => {
+  const bytes = readFileSync(new URL('../pricing.json', import.meta.url));
+  const sha256 = createHash('sha256').update(bytes).digest('hex');
+  assert.equal(
+    sha256,
+    'c4f2e819ca6b81b64455b31164735dcd3b270f48571f68c4605b6f8da68e3b6f',
+  );
 });
 
 test('sample yachts use the one basic program at the bracket rate', () => {

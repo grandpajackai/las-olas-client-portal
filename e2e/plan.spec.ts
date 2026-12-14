@@ -1,6 +1,20 @@
+import { mkdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 
-const shots = '/opt/cursor/artifacts';
+function screenshotDirectory(): string {
+  const preferred = '/opt/cursor/artifacts';
+  try {
+    mkdirSync(preferred, { recursive: true });
+    return preferred;
+  } catch {
+    const fallback = join(process.cwd(), 'artifacts');
+    mkdirSync(fallback, { recursive: true });
+    return fallback;
+  }
+}
+
+const shots = screenshotDirectory();
 
 async function enter(page: Page, project: string) {
   await page.goto('/las-olas-client-portal/');
