@@ -38,7 +38,7 @@ Lengths use at most two decimal places. Empty length asks for a length and does 
 - Onboard assessment and inspection
 - Access to the client app
 - Biweekly system checks
-- Three exterior washes
+- Two washdowns a month
 - Two interior cleanings
 - Monthly bottom cleaning
 - Project management
@@ -47,7 +47,8 @@ Lengths use at most two decimal places. Empty length asks for a length and does 
 
 ### Not stated, and labeled on the plan screen
 
-- Which period the three washes and two interior cleanings belong to. Only bottom cleaning was called monthly.
+- The shared inclusions line used to say “Three exterior washes.” Jake’s note for the $50 package is 6 system-check hours and 2 washdowns. The portal now shows two washdowns a month on every package. The count and the monthly period for the $60 and $70 packages are working figures.
+- Which period the two interior cleanings belong to. Only bottom cleaning was called monthly. The washdown period above is a working figure, not a confirmed rule.
 - Whether the onboard assessment is once, or repeating.
 - How “start the engines and generator once a month” sits inside biweekly system checks.
 - Whether crew **wages** or a referral fee are inside the per-foot rate. The words we were given are **referrals**, with 24 hours' notice.
@@ -82,6 +83,37 @@ Do not publish, until confirmed: legal names, real photos, license class, sea ti
 
 The portal does not say which owner is which person, and it does not say Brandon is either of them.
 
+### Dec 14 update
+
+The sign-in line and the owners block now name the two partners Las Olas identified:
+
+- Jake Marcusky, Partner, Captain. The short bio is the draft from his résumé in the change list. It leaves out date of birth, phone, personal email, references, and the smoker, tattoo, and vaccination notes. It also leaves out past yacht, employer, and management-company names. It needs Jake’s approval.
+- Nelson Pastor, Partner, Multi-Marine Specialist. The bio uses Las Olas’s wording, lightly edited for the screen. The sentence that compares Las Olas with other management firms is left out. Final approval of the edited wording is still to confirm with Las Olas. Certifications are shown as Las Olas stated them.
+
+The title Mechanic is no longer used. The role is Multi-Marine Specialist.
+
+Portraits are the AI headshots Brandon approved for this demo, already framed at 4:5 and saved as WebP. The real uniform photos are not used, because they show another yacht’s name. Las Olas still needs to approve the AI headshots before anything goes public.
+
+Previously the only caption was “Name and photograph to come.”
+
+## Packages and the budgetary estimate
+
+The three per-foot brackets are shown as packages. The umbrella name stays Basic management.
+
+| Package | Length | Rate | System-check hours | Washdowns |
+| --- | --- | --- | --- | --- |
+| $50 / ft | 20–under 40 ft | $50 per ft | 6 per month, from Jake’s note | 2 a month, from Jake’s note |
+| $60 / ft | 40–under 60 ft | $60 per ft | 8 per month — working figure | 2 a month — working figure |
+| $70 / ft | 60–80 ft | $70 per ft | **10 per month — working figure** | 2 a month — working figure |
+
+Each package also lists a visit report sent to the owner after each visit, in the app, and “Questions? Reach out.” That line opens a demonstration request in the portal. No phone number or email address is shown, because Las Olas has not given one. What “info sent” includes beyond the visit report, and which contact to show, still needs Las Olas confirmation. Those open points stay in this note. They are not printed as “needs confirmation” on the plan screen.
+
+The plan shows the monthly total first, with the per-foot price smaller, and labels it: Budgetary estimate, not a final quote. We’ll call you, send a proposal, and you sign when ready. The length × rate line, the shared-edge explanation, and the “why the brackets differ” stories are not shown to the customer. The price per foot stays visible for now.
+
+## Sample inquiries
+
+The management workspace has an Inquiries list made of SAMPLE rows only (Avery Sample, Blake Sample, Quinn Sample). Each row shows the package the length selects and the budgetary estimate. Nothing on that list was submitted. The preview does not call a server, a form service, or email. Delivering real inquiries to Las Olas is a later decision for Brandon.
+
 ## Removed, because they were unconfirmed drafts
 
 The previous portal offered named programs: Essential Care, Coastal Care, Complete Management, and Sportfish Care. Those names were not in the 4 Dec brief. They are gone. An earlier portal draft also used flat add-on fees and invented personal names. Those are gone too. The rates above replace them.
@@ -92,7 +124,7 @@ The previous portal offered named programs: Essential Care, Coastal Care, Comple
 - Sample accounts and report authors (Alex Morgan, Jordan Blake, Daniel Rivera, Olivia Bennett, Mia Santos) are fictional records, not the owners.
 - Requesting add-ons files a demonstration service request in Project management. It stays in this browser or on the local demo API. It does not send email, text, or payment.
 - The browser demo storage key is `las-olas.browser-demo.v2`, so an older cache does not keep the retired program names.
-- Portrait frames are empty. The only caption is “Name and photograph to come.”
+- Portrait frames now show Jake Marcusky and Nelson Pastor. The earlier caption was “Name and photograph to come.”
 
 ## Not a quote
 

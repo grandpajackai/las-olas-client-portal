@@ -26,10 +26,14 @@ import { usePortal } from "./src/usePortal";
 import { Access } from "./src/Access";
 import { Plan } from "./src/Plan";
 import { Owners } from "./src/Team";
+import { Inquiries } from "./src/Inquiries";
+import { demoOwners } from "./src/team";
 import {
   BASIC_PROGRAM_NAME,
+  BUDGETARY_ESTIMATE,
   includedServices,
   planLine,
+  quoteLength,
 } from "./src/pricing";
 import {
   Attachment,
@@ -584,7 +588,9 @@ function PortalApp() {
             }
           >
             {page === "Home" && <Home {...ctx} />}
-            {page === "Your plan" && <Plan {...ctx} />}
+            {page === "Your plan" && (
+              <Plan {...ctx} onReachOut={() => openDialog({ kind: "new-request" })} />
+            )}
             {page === "Service history" && <History {...ctx} />}
             {page === "Requests" && <Requests {...ctx} />}
             {page === "Approvals" && <Approvals {...ctx} />}
@@ -901,8 +907,13 @@ function Login({ api, wide }: { api: Portal; wide: boolean }) {
             Explore a considered way to stay connected to your vessel and the
             people caring for it.
           </T>
-          <T style={{ marginTop: 10, marginBottom: 26, fontFamily: "DMMedium" }}>
-            The owners are a captain and a mechanic.
+          <T style={{ marginTop: 8, fontFamily: "DMMedium" }}>
+            The owners are a captain and a Multi-Marine Specialist.
+          </T>
+          <T muted style={{ marginTop: 4, marginBottom: 12, fontSize: 13 }}>
+            {demoOwners
+              .map((owner) => `${owner.name}, ${owner.partnership}, ${owner.role}`)
+              .join(" · ")}
           </T>
           {!inviteMode && (
             <>
@@ -1143,6 +1154,7 @@ function PageHeading({
 
 function Home(ctx: Context) {
   const { data, vessel, navigate, open, wide } = ctx;
+  const homeQuote = quoteLength(vessel.length);
   const reports = data.reports
     .filter((r) => r.vesselId === vessel.id && r.status === "published")
     .sort(
@@ -1192,6 +1204,12 @@ function Home(ctx: Context) {
         >
           {planLine(vessel.length)}
         </T>
+        {homeQuote.status === "quoted" ? (
+          <T muted>
+            Your package · {homeQuote.bracket.label} · ${homeQuote.bracket.ratePerFoot} per foot
+          </T>
+        ) : null}
+        <T style={{ fontSize: 13, lineHeight: 20 }}>{BUDGETARY_ESTIMATE}</T>
         <Button
           label="See the plan"
           icon="compass"
@@ -2515,6 +2533,7 @@ function Workspace(ctx: Context) {
           onPress={() => open({ kind: "new-report" })}
         />
       </PageHeading>
+      {data.user.role === "admin" && <Inquiries />}
       <View style={{ marginBottom: 26 }}>
         <Owners />
       </View>

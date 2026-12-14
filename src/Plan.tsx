@@ -7,14 +7,17 @@ import {
   addonLineCents,
   addOns,
   BASIC_PROGRAM_NAME,
-  BRACKET_EDGES,
-  BRACKET_REASON,
+  BUDGETARY_ESTIMATE,
   buildAddOnRequest,
   formatCents,
   includedServices,
+  managementPackages,
+  PACKAGE_REACH_OUT,
+  packageInclusions,
   quoteLength,
   systemCheckCoverage,
   systemCheckNote,
+  YOUR_PACKAGE,
   type ManagementQuote,
 } from "./pricing";
 import {
@@ -43,6 +46,7 @@ export function Plan({
   api,
   navigate,
   selectVessel,
+  onReachOut,
 }: {
   data: PortalData;
   vessel: Vessel;
@@ -51,6 +55,7 @@ export function Plan({
   api: Portal;
   navigate: (page: "Requests") => void;
   selectVessel: (id: string) => void;
+  onReachOut: () => void;
 }) {
   const [name, setName] = useState(vessel.name);
   const [length, setLength] = useState(numericLength(vessel.length));
@@ -120,10 +125,11 @@ export function Plan({
         accessibilityRole="header"
         style={{ fontSize: wide ? 52 : 42, lineHeight: wide ? 56 : 46 }}
       >
-        Priced by the foot.
+        Your package.
       </T>
       <T style={{ color: C.muted, fontSize: 14, marginTop: 10, maxWidth: 640 }}>
-        One management program. The monthly fee follows the vessel’s length.
+        Three packages under {BASIC_PROGRAM_NAME}. The length selects the one
+        that fits this yacht.
       </T>
 
       <View style={{ marginTop: 26, gap: 8 }}>
@@ -188,65 +194,46 @@ export function Plan({
         </View>
       </View>
 
-      <View
-        style={{
-          flexDirection: wide ? "row" : "column",
-          gap: 18,
-          marginTop: 22,
-          alignItems: "stretch",
-          width: "100%",
-        }}
-      >
-        <View style={{ flexGrow: wide ? 1 : 0, flexShrink: 1, width: wide ? undefined : "100%", minWidth: 0, gap: 16 }}>
-          <Card style={{ gap: 14 }}>
-            <Field
-              label="Vessel name"
-              value={name}
-              onChangeText={setName}
-              placeholder="Serenity"
-              testID="plan-name"
-            />
-            <Field
-              label="Length in feet"
-              value={length}
-              onChangeText={setLength}
-              placeholder="52"
-              keyboardType="decimal-pad"
-              autoCorrect={false}
-              testID="plan-length"
-            />
-            {onFileDiffers && (
-              <T muted style={{ fontSize: 12 }}>
-                {vessel.name} is on file as {vessel.length}. This estimate uses{" "}
-                {filedLength} ft.
-              </T>
-            )}
-          </Card>
-          <QuoteCard quote={quote} />
-        </View>
-        <View style={{ flexGrow: wide ? 1 : 0, flexShrink: 1, width: wide ? undefined : "100%", minWidth: 0 }}>
-          <AddOnPicker
-            quantities={quantities}
-            setQuantity={setQuantity}
-            quote={quote}
-            extraCents={extraCents}
-            draftReady={!!draft}
-            busy={busy}
-            error={error}
-            onRequest={() => void requestAddOns()}
-          />
-        </View>
-      </View>
-
-      <Card style={{ marginTop: 18, gap: 12 }}>
-        <Label>Why the brackets differ</Label>
-        <T style={{ fontSize: 15, lineHeight: 24 }}>{BRACKET_REASON}</T>
-        <T muted>{BRACKET_EDGES}</T>
-        <T muted>
-          Reading the rate as per month is a draft. The figures were given per
-          foot.
-        </T>
+      <Card style={{ marginTop: 22, gap: 14, maxWidth: wide ? 720 : undefined }}>
+        <Field
+          label="Vessel name"
+          value={name}
+          onChangeText={setName}
+          placeholder="Serenity"
+          testID="plan-name"
+        />
+        <Field
+          label="Length in feet"
+          value={length}
+          onChangeText={setLength}
+          placeholder="52"
+          keyboardType="decimal-pad"
+          autoCorrect={false}
+          testID="plan-length"
+        />
+        {onFileDiffers && (
+          <T muted style={{ fontSize: 12 }}>
+            {vessel.name} is on file as {vessel.length}. This estimate uses{" "}
+            {filedLength} ft.
+          </T>
+        )}
       </Card>
+
+      <QuoteCard quote={quote} wide={wide} onReachOut={onReachOut} />
+      <PackageCards quote={quote} />
+
+      <View style={{ marginTop: 22 }}>
+        <AddOnPicker
+          quantities={quantities}
+          setQuantity={setQuantity}
+          quote={quote}
+          extraCents={extraCents}
+          draftReady={!!draft}
+          busy={busy}
+          error={error}
+          onRequest={() => void requestAddOns()}
+        />
+      </View>
 
       <View style={{ marginTop: 28 }}>
         <Label style={{ color: C.goldDark, marginBottom: 8 }}>
@@ -256,7 +243,8 @@ export function Plan({
           Turnkey, and fully hands-free.
         </T>
         <T muted style={{ marginBottom: 14 }}>
-          The basic program includes the care below.
+          Every package includes the care below. Hours and washdowns are listed
+          on the package itself.
         </T>
         <Card style={{ gap: 0, paddingVertical: 8 }}>
           {includedServices.map((item, index) => (
@@ -300,7 +288,15 @@ export function Plan({
   );
 }
 
-function QuoteCard({ quote }: { quote: ManagementQuote }) {
+function QuoteCard({
+  quote,
+  wide,
+  onReachOut,
+}: {
+  quote: ManagementQuote;
+  wide: boolean;
+  onReachOut: () => void;
+}) {
   return (
     <Card
       testID="plan-result"
@@ -308,45 +304,154 @@ function QuoteCard({ quote }: { quote: ManagementQuote }) {
       style={{
         backgroundColor: C.deep,
         borderColor: C.deep,
-        gap: 8,
+        gap: 14,
+        marginTop: 18,
       }}
     >
-      <Label style={{ color: C.gold }}>Monthly program fee</Label>
-      {quote.status === "quoted" ? (
-        <>
+      <View
+        style={{
+          flexDirection: wide ? "row" : "column",
+          gap: wide ? 28 : 18,
+          alignItems: "stretch",
+        }}
+      >
+        <View style={{ flex: 1, gap: 6 }}>
+          <Label style={{ color: C.gold }}>Budgetary estimate</Label>
           <T
             serif
-            style={{ color: C.paper, fontSize: 48, lineHeight: 52 }}
+            style={{ color: C.paper, fontSize: wide ? 64 : 48, lineHeight: wide ? 68 : 52 }}
           >
-            {formatCents(quote.baseCents)}
+            {quote.status === "quoted"
+              ? formatCents(quote.baseCents)
+              : quote.status === "custom"
+                ? "Custom quote"
+                : quote.status === "empty"
+                  ? "Awaiting a length"
+                  : "Check the length"}
           </T>
-          <T style={{ color: "#e7f0ea", fontSize: 16 }}>{quote.formula}</T>
-          <T style={{ color: "#e7f0ea" }}>
-            {quote.bracket.label} · {BASIC_PROGRAM_NAME}
-          </T>
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-            <T style={{ color: "#e7f0ea" }}>{quote.bracket.hoursDetail}</T>
-            {!quote.bracket.hoursConfirmed ? <DraftMark light /> : null}
+          {quote.status === "quoted" ? (
+            <>
+              <T style={{ color: "#e7f0ea", fontSize: 16 }}>per month</T>
+              <T style={{ color: C.gold, fontSize: 14 }}>
+                ${quote.bracket.ratePerFoot} per foot
+              </T>
+            </>
+          ) : (
+            <T accessibilityRole="alert" style={{ color: "#e7f0ea" }}>
+              {quote.message}
+            </T>
+          )}
+          {quote.status === "quoted" || quote.status === "custom" ? (
+            <View
+              style={{
+                backgroundColor: C.paper,
+                borderRadius: 6,
+                padding: 14,
+                marginTop: 8,
+              }}
+            >
+              <T style={{ color: C.ink, fontFamily: "DMMedium", fontSize: 15, lineHeight: 22 }}>
+                {BUDGETARY_ESTIMATE}
+              </T>
+            </View>
+          ) : null}
+        </View>
+        {quote.status === "quoted" ? (
+          <View style={{ flex: 1, gap: 8 }}>
+            <Label style={{ color: C.gold }}>{YOUR_PACKAGE}</Label>
+            <T serif style={{ color: C.paper, fontSize: 32, lineHeight: 36 }}>
+              {quote.bracket.label}
+            </T>
+            <T style={{ color: "#e7f0ea" }}>{BASIC_PROGRAM_NAME}</T>
+            {packageInclusions(quote.bracket.hoursPerMonth)
+              .filter((item) => item !== PACKAGE_REACH_OUT)
+              .map((item) => (
+              <View key={item} style={{ flexDirection: "row", gap: 8, alignItems: "flex-start" }}>
+                <Icon name="check" size={16} color={C.gold} />
+                <T style={{ color: "#e7f0ea", flex: 1 }}>{item}</T>
+              </View>
+            ))}
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Questions? Reach out"
+              testID="plan-reach-out"
+              onPress={onReachOut}
+              style={{
+                marginTop: 8,
+                minHeight: 48,
+                borderRadius: 5,
+                backgroundColor: C.paper,
+                alignItems: "center",
+                justifyContent: "center",
+                paddingHorizontal: 16,
+                alignSelf: "flex-start",
+              }}
+            >
+              <T style={{ fontFamily: "DMMedium" }}>Questions? Reach out</T>
+            </Pressable>
           </View>
-        </>
-      ) : quote.status === "custom" ? (
-        <>
-          <T serif style={{ color: C.paper, fontSize: 48, lineHeight: 52 }}>
-            Custom quote
-          </T>
-          <T style={{ color: "#e7f0ea" }}>{quote.message}</T>
-        </>
-      ) : (
-        <>
-          <T serif style={{ color: C.paper, fontSize: 36, lineHeight: 40 }}>
-            {quote.status === "empty" ? "Awaiting a length" : "Check the length"}
-          </T>
-          <T accessibilityRole="alert" style={{ color: "#e7f0ea" }}>
-            {quote.message}
-          </T>
-        </>
-      )}
+        ) : null}
+      </View>
     </Card>
+  );
+}
+
+function PackageCards({ quote }: { quote: ManagementQuote }) {
+  const selectedId = quote.status === "quoted" ? quote.bracket.id : "";
+  return (
+    <View testID="plan-packages" style={{ marginTop: 22, gap: 12 }}>
+      <Label style={{ color: C.goldDark }}>The three packages</Label>
+      <T serif style={{ fontSize: 32, lineHeight: 36 }}>
+        One program. The package follows the length.
+      </T>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
+        {managementPackages.map((item) => {
+          const selected = item.id === selectedId;
+          return (
+            <Card
+              key={item.id}
+              testID={`package-${item.id}`}
+              accessibilityState={{ selected }}
+              accessibilityLabel={
+                selected
+                  ? `${YOUR_PACKAGE}, ${item.label}, $${item.ratePerFoot} per foot`
+                  : `${item.label}, $${item.ratePerFoot} per foot`
+              }
+              style={{
+                flexGrow: 1,
+                flexShrink: 1,
+                flexBasis: 240,
+                minWidth: 220,
+                gap: 8,
+                borderColor: selected ? C.ink : C.line,
+                borderWidth: selected ? 2 : 1,
+                backgroundColor: selected ? "#f4f1e8" : C.white,
+              }}
+            >
+              <Label style={{ color: selected ? C.goldDark : C.muted }}>
+                {selected ? YOUR_PACKAGE : "Package"}
+              </Label>
+              <View style={{ flexDirection: "row", alignItems: "flex-end", gap: 6 }}>
+                <T serif style={{ fontSize: 42, lineHeight: 46 }}>
+                  ${item.ratePerFoot}
+                </T>
+                <T muted style={{ marginBottom: 6 }}>
+                  per foot
+                </T>
+              </View>
+              <T style={{ fontFamily: "DMMedium" }}>{item.label}</T>
+              <T muted>{BASIC_PROGRAM_NAME}</T>
+              {packageInclusions(item.hoursPerMonth).map((line) => (
+                <View key={line} style={{ flexDirection: "row", gap: 8, alignItems: "flex-start" }}>
+                  <Icon name="check" size={15} color={C.goldDark} />
+                  <T style={{ flex: 1, fontSize: 14 }}>{line}</T>
+                </View>
+              ))}
+            </Card>
+          );
+        })}
+      </View>
+    </View>
   );
 }
 
@@ -451,24 +556,26 @@ function AddOnPicker({
       <Card testID="plan-total" accessibilityLiveRegion="polite" style={{ gap: 10 }}>
         {quote.status === "quoted" ? (
           <>
-            <FeeLine label="Monthly program fee" amount={formatCents(baseCents)} />
-            <FeeLine label="Add-ons, per visit" amount={formatCents(extraCents)} draft />
-            <View style={{ borderTopWidth: 1, borderColor: C.line, paddingTop: 10, gap: 4 }}>
-              <Label>Combined total</Label>
-              <T serif style={{ fontSize: 40, lineHeight: 44 }}>
-                {formatCents(totalCents)}
-              </T>
+            <Label>Combined total</Label>
+            <T serif style={{ fontSize: 40, lineHeight: 44 }}>
+              {formatCents(totalCents)}
+            </T>
+            <T style={{ fontSize: 13, lineHeight: 20 }}>{BUDGETARY_ESTIMATE}</T>
+            <View style={{ borderTopWidth: 1, borderColor: C.line, paddingTop: 10, gap: 8 }}>
+              <FeeLine label="Monthly program fee" amount={formatCents(baseCents)} />
+              <FeeLine label="Add-ons, per visit" amount={formatCents(extraCents)} draft />
             </View>
           </>
         ) : quote.status === "custom" ? (
           <>
-            <FeeLine label="Monthly program fee" amount="Custom quote" />
-            <FeeLine label="Add-ons, per visit" amount="Not in the total" draft />
-            <View style={{ borderTopWidth: 1, borderColor: C.line, paddingTop: 10, gap: 4 }}>
-              <Label>Combined total</Label>
-              <T serif style={{ fontSize: 36, lineHeight: 40 }}>
-                Custom quote
-              </T>
+            <Label>Combined total</Label>
+            <T serif style={{ fontSize: 36, lineHeight: 40 }}>
+              Custom quote
+            </T>
+            <T style={{ fontSize: 13, lineHeight: 20 }}>{BUDGETARY_ESTIMATE}</T>
+            <View style={{ borderTopWidth: 1, borderColor: C.line, paddingTop: 10, gap: 8 }}>
+              <FeeLine label="Monthly program fee" amount="Custom quote" />
+              <FeeLine label="Add-ons, per visit" amount="Not in the total" draft />
             </View>
           </>
         ) : (
