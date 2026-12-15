@@ -11,9 +11,17 @@ writeFileSync(htmlPath,html);
 writeFileSync(resolve(directory,'.nojekyll'),'');
 writeFileSync(resolve(directory,'404.html'),html);
 writeFileSync(resolve(directory,'health.json'),JSON.stringify({application:'Las Olas feedback preview',mode:'synthetic-browser-demo',builtAt:new Date().toISOString(),commit:process.env.GITHUB_SHA||'local'},null,2)+'\n');
+const baseMatch=html.match(/(?:src|href)="([^"]*)\/_expo\//);
+const basePath=baseMatch?baseMatch[1]:'';
 const assets=[...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map(m=>m[1]).filter(x=>!/^https?:|^data:/.test(x));
-for(const asset of assets){const relative=asset.replace(/^\/las-olas-client-portal\//,'').replace(/^\//,'');if(!existsSync(resolve(directory,relative)))throw new Error('Missing exported asset: '+asset);}
-console.log(`Prepared feedback preview; ${assets.length} HTML asset references verified.`);
+for(const asset of assets){
+  let relative=asset;
+  if(basePath&&(relative===basePath||relative.startsWith(basePath+'/')))relative=relative.slice(basePath.length);
+  relative=relative.replace(/^\//,'');
+  if(!existsSync(resolve(directory,relative)))throw new Error('Missing exported asset: '+asset);
+}
+writeFileSync(resolve(directory,'CNAME'),'app.lasolasym.com\n');
+console.log(`Prepared feedback preview at ${basePath||'/'} ; ${assets.length} HTML asset references verified; CNAME app.lasolasym.com.`);
 
 const files=[];
 function collect(folder,relative=''){for(const entry of readdirSync(folder,{withFileTypes:true})){const path=relative?relative+'/'+entry.name:entry.name;if(entry.isDirectory())collect(resolve(folder,entry.name),path);else if(entry.name!=='asset-manifest.json')files.push({path,sha256:createHash('sha256').update(readFileSync(resolve(folder,entry.name))).digest('hex')});}}

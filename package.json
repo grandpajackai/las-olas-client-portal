@@ -20,7 +20,7 @@
     "test:demo": "node --test scripts/demo-api.test.mjs",
     "test:e2e": "playwright test",
     "preview:dev": "EXPO_PUBLIC_DEMO_MODE=true expo start --web --port 8082",
-    "build:preview": "EXPO_PUBLIC_DEMO_MODE=true EXPO_PUBLIC_BASE_PATH=/las-olas-client-portal expo export --platform web --output-dir preview-dist && node scripts/prepare-preview.mjs"
+    "build:preview": "EXPO_PUBLIC_DEMO_MODE=true expo export --platform web --output-dir preview-dist && node scripts/prepare-preview.mjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~57.0.16",

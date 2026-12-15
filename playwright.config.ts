@@ -11,7 +11,7 @@ export default defineConfig({
   },
   webServer: {
     command: 'node scripts/serve-preview.mjs',
-    url: 'http://127.0.0.1:4173/las-olas-client-portal/',
+    url: 'http://127.0.0.1:4173/',
     reuseExistingServer: true,
     timeout: 30000,
   },
