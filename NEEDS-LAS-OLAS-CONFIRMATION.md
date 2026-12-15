@@ -88,9 +88,9 @@ The portal does not say which owner is which person, and it does not say Brandon
 The sign-in line and the owners block now name the two partners Las Olas identified:
 
 - Jake Marcusky, Partner, Captain. The short bio is the draft from his résumé in the change list. It leaves out date of birth, phone, personal email, references, and the smoker, tattoo, and vaccination notes. It also leaves out past yacht, employer, and management-company names. It needs Jake’s approval.
-- Nelson Pastor, Partner, Multi-Marine Specialist. The bio uses Las Olas’s wording, lightly edited for the screen. The sentence that compares Las Olas with other management firms is left out. Final approval of the edited wording is still to confirm with Las Olas. Certifications are shown as Las Olas stated them.
+- Nelson Pastor, Partner, Multi-System Marine Specialist. The bio uses Las Olas’s wording, lightly edited for the screen. The sentence that compares Las Olas with other management firms is left out. Final approval of the edited wording is still to confirm with Las Olas. Certifications are shown as Las Olas stated them.
 
-The title Mechanic is no longer used. The role is Multi-Marine Specialist.
+The title Mechanic is no longer used. The role is Multi-System Marine Specialist.
 
 Portraits are the AI headshots Brandon approved for this demo, already framed at 4:5 and saved as WebP. The real uniform photos are not used, because they show another yacht’s name. Las Olas still needs to approve the AI headshots before anything goes public.
 

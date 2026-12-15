@@ -19,9 +19,9 @@ const shots = screenshotDirectory();
 async function enter(page: Page, project: string) {
   await page.goto('/las-olas-client-portal/');
   await expect(page.getByRole('button', { name: 'Enter the preview' })).toBeVisible({ timeout: 30000 });
-  await expect(page.getByText('The owners are a captain and a Multi-Marine Specialist.')).toBeVisible();
+  await expect(page.getByText('The owners are a captain and a Multi-System Marine Specialist.')).toBeVisible();
   await expect(page.getByText(/Jake Marcusky, Partner, Captain/)).toBeVisible();
-  await expect(page.getByText(/Nelson Pastor, Partner, Multi-Marine Specialist/)).toBeVisible();
+  await expect(page.getByText(/Nelson Pastor, Partner, Multi-System Marine Specialist/)).toBeVisible();
   await page.screenshot({ path: `${shots}/sign-in_${project}.png`, fullPage: true });
   await page.getByRole('button', { name: 'Enter the preview' }).click();
   await expect(page.getByText('Peace of mind, on board.')).toBeVisible();
@@ -62,12 +62,12 @@ test('plan calculator, add-ons, and the existing owner flows', async ({ page }, 
   await owners.scrollIntoViewIfNeeded();
   await expect(owners).toContainText('Jake Marcusky');
   await expect(owners).toContainText('Nelson Pastor');
-  await expect(owners).toContainText('Multi-Marine Specialist');
+  await expect(owners).toContainText('Multi-System Marine Specialist');
   await expect(owners).toContainText('USCG 100 Ton');
   await expect(owners).toContainText('ABYC Certified in Marine Electrical');
   await expect(owners).not.toContainText('Unlike management firms');
   await expect(page.getByAltText(/Jake Marcusky, Partner and Captain/)).toBeVisible();
-  await expect(page.getByAltText(/Nelson Pastor, Partner and Multi-Marine Specialist/)).toBeVisible();
+  await expect(page.getByAltText(/Nelson Pastor, Partner and Multi-System Marine Specialist/)).toBeVisible();
   await expect(page.getByText('Mechanic', { exact: true })).toHaveCount(0);
   await expect(page.getByText('Name and photograph to come.')).toHaveCount(0);
   await owners.evaluate((node) => {

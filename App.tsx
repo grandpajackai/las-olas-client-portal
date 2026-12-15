@@ -908,7 +908,7 @@ function Login({ api, wide }: { api: Portal; wide: boolean }) {
             people caring for it.
           </T>
           <T style={{ marginTop: 8, fontFamily: "DMMedium" }}>
-            The owners are a captain and a Multi-Marine Specialist.
+            The owners are a captain and a Multi-System Marine Specialist.
           </T>
           <T muted style={{ marginTop: 4, marginBottom: 12, fontSize: 13 }}>
             {demoOwners

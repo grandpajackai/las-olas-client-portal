@@ -8,7 +8,7 @@ export interface OwnerCertification {
 export interface DemoOwner {
   id: "captain" | "specialist";
   name: string;
-  role: "Captain" | "Multi-Marine Specialist";
+  role: "Captain" | "Multi-System Marine Specialist";
   partnership: "Partner";
   bio: string;
   closing?: string;
@@ -28,7 +28,7 @@ export const demoOwners: readonly DemoOwner[] = [
   {
     id: "specialist",
     name: "Nelson Pastor",
-    role: "Multi-Marine Specialist",
+    role: "Multi-System Marine Specialist",
     partnership: "Partner",
     bio: "As a Partner at Las Olas Yacht Management, Nelson Pastor leads technical operations, preventative maintenance strategy, and onboard systems oversight for the company's managed fleet. Nelson brings direct, factory-certified technical proficiency to our operations:",
     certifications: [
@@ -54,6 +54,6 @@ export const demoOwners: readonly DemoOwner[] = [
     ],
     closing:
       "Dedicated to protecting vessel value and eliminating unexpected downtime, Nelson gives yacht owners and captains total peace of mind, ensuring their yacht is always ready to untie and head offshore.",
-    alt: "Portrait of Nelson Pastor, Partner and Multi-Marine Specialist at Las Olas Yacht Management",
+    alt: "Portrait of Nelson Pastor, Partner and Multi-System Marine Specialist at Las Olas Yacht Management",
   },
 ];

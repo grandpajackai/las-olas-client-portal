@@ -59,7 +59,7 @@ export function Owners() {
     <View testID="owners" style={{ marginTop: 8 }}>
       <Label style={{ color: C.goldDark, marginBottom: 8 }}>The owners</Label>
       <T serif accessibilityRole="header" style={{ fontSize: 32, lineHeight: 36 }}>
-        A captain and a Multi-Marine Specialist.
+        A captain and a Multi-System Marine Specialist.
       </T>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 16, marginTop: 16 }}>
         {demoOwners.map((owner) => (
