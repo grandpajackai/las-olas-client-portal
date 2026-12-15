@@ -253,6 +253,14 @@ test('sample inquiries use the auto-selected package and stay on this device', (
   assert.match(byId['sample-32'].packageLabel, /20–under 40 ft/);
 });
 
+test('marketing links use lasolasym.com', () => {
+  const marketing = load('marketing');
+  assert.equal(marketing.MARKETING_SITE_ORIGIN, 'https://lasolasym.com');
+  assert.equal(marketing.marketingUrl('/'), 'https://lasolasym.com/');
+  assert.equal(marketing.MARKETING_ESTIMATE_URL, 'https://lasolasym.com/estimate/');
+  assert.equal(marketing.marketingUrl('estimate'), 'https://lasolasym.com/estimate/');
+});
+
 test('the specialist title is Multi-System Marine Specialist', () => {
   const problems = [];
   function walk(directory) {

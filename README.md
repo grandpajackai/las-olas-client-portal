@@ -33,7 +33,7 @@ The live preview is at [grandpajackai.github.io/las-olas-client-portal](https://
 
 Preview changes are kept in that browser's local storage and are available when switching demo roles in the same browser. They are not shared with another browser, device, or visitor. Use fictional data only; clear the site's browser storage to reset a walkthrough. No email, push notification, payment, or real-world work instruction is sent. The GitHub Pages host is static HTML/CSS/JavaScript; GitHub documents that visitor IP addresses are logged for security. See [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages), [the feedback walkthrough](docs/FEEDBACK.md), and [the demo privacy notice](docs/PRIVACY-DEMO.md).
 
-To build the same static preview locally, run `npm run build:preview`. This sets the demo mode and `/las-olas-client-portal` base path, exports the web app into `preview-dist`, and prepares the Pages output. It does not start or require the Node API.
+To build the same static preview locally, run `npm run build:preview`. This sets demo mode, exports the web app at the site root into `preview-dist`, and prepares the Pages output, including `noindex`. Set `EXPO_PUBLIC_BASE_PATH` (for example `/las-olas-client-portal`) when the files must be served from a project-pages subpath. It does not start or require the Node API. Publishing `app.lasolasym.com` is described in [GO-LIVE.md](GO-LIVE.md) and waits for owner approval.
 
 The deployment workflow checks the build, tests, static export, public-file guard, and deployed asset checksums. A read-only monitor checks the public preview every six hours; it reports availability and does not edit or redeploy the site.
 

@@ -16,8 +16,19 @@ function screenshotDirectory(): string {
 
 const shots = screenshotDirectory();
 
+test('root preview stays noindex and names the app domain', async ({ request }) => {
+  const cname = await request.get('/CNAME');
+  expect(cname.ok()).toBeTruthy();
+  expect((await cname.text()).trim()).toBe('app.lasolasym.com');
+  const home = await request.get('/');
+  const html = await home.text();
+  expect(html).toContain('name="robots" content="noindex,nofollow"');
+  expect(html).toContain('/_expo/');
+  expect(html).not.toContain('/las-olas-client-portal/_expo/');
+});
+
 async function enter(page: Page, project: string) {
-  await page.goto('/las-olas-client-portal/');
+  await page.goto('/');
   await expect(page.getByRole('button', { name: 'Enter the preview' })).toBeVisible({ timeout: 30000 });
   await expect(page.getByText('The owners are a captain and a Multi-System Marine Specialist.')).toBeVisible();
   await expect(page.getByText(/Jake Marcusky, Partner, Captain/)).toBeVisible();

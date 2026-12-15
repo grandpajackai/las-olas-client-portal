@@ -4,7 +4,13 @@ import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../preview-dist/', import.meta.url));
-const prefix = '/las-olas-client-portal';
+function normalizePrefix(value) {
+  const trimmed = String(value || '').trim().replace(/\/+$/, '');
+  if (!trimmed || trimmed === '/') return '';
+  return trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+}
+
+const prefix = normalizePrefix(process.env.EXPO_PUBLIC_BASE_PATH);
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -27,13 +33,16 @@ const port = Number(process.env.PORT || 4173);
 createServer((request, response) => {
   const url = new URL(request.url || '/', 'http://127.0.0.1');
   let path = decodeURIComponent(url.pathname);
-  if (path === prefix) path += '/';
-  if (!path.startsWith(`${prefix}/`)) {
-    response.writeHead(404);
-    response.end('not found');
-    return;
+  if (prefix) {
+    if (path === prefix) path += '/';
+    if (!path.startsWith(`${prefix}/`)) {
+      response.writeHead(404);
+      response.end('not found');
+      return;
+    }
+    path = path.slice(prefix.length) || '/';
   }
-  let relative = path.slice(prefix.length + 1);
+  let relative = path.replace(/^\//, '');
   if (!relative || relative.endsWith('/')) relative += 'index.html';
   const file = normalize(join(root, relative));
   if (!file.startsWith(normalize(root)) || !existsSync(file) || !statSync(file).isFile()) {
@@ -47,5 +56,5 @@ createServer((request, response) => {
   });
   createReadStream(file).pipe(response);
 }).listen(port, '127.0.0.1', () => {
-  console.log(`Preview at http://127.0.0.1:${port}${prefix}/`);
+  console.log(`Preview at http://127.0.0.1:${port}${prefix || ''}/`);
 });
