@@ -178,7 +178,7 @@ test('sample yachts use the one basic program at the bracket rate', () => {
     }
   }
   assert.equal(priceFile.brackets.map((bracket) => bracket.rateCentsPerFoot).join(','), '5000,6000,7000');
-  assert.equal(team.demoOwners.map((owner) => `${owner.name}:${owner.role}`).join('|'), 'Jake Marcusky:Captain|Nelson Pastor:Multi-Marine Specialist');
+  assert.equal(team.demoOwners.map((owner) => `${owner.name}:${owner.role}`).join('|'), 'Jake Marcusky:Captain|Nelson Pastor:Multi-System Marine Specialist');
   assert.match(team.demoOwners[0].bio, /USCG 100 Ton/);
   assert.match(team.demoOwners[1].bio, /factory-certified technical proficiency/);
   assert.equal(team.demoOwners[1].certifications.length, 4);
@@ -227,7 +227,7 @@ test('confirmation list names every placeholder the screen can show', () => {
   assert.match(md, /Two washdowns a month/);
   assert.match(md, /Jake Marcusky/);
   assert.match(md, /Nelson Pastor/);
-  assert.match(md, /Multi-Marine Specialist/);
+  assert.match(md, /Multi-System Marine Specialist/);
   assert.match(md, /Avery Sample/);
 });
 
@@ -251,6 +251,28 @@ test('sample inquiries use the auto-selected package and stay on this device', (
   assert.match(byId['sample-72'].packageLabel, /60–80 ft/);
   assert.equal(byId['sample-32'].estimate, '$1,600.00');
   assert.match(byId['sample-32'].packageLabel, /20–under 40 ft/);
+});
+
+test('the specialist title is Multi-System Marine Specialist', () => {
+  const problems = [];
+  function walk(directory) {
+    for (const entry of readdirSync(directory, { withFileTypes: true })) {
+      if (['node_modules', 'preview-dist', 'qa', '.git', 'dist', 'artifacts'].includes(entry.name)) continue;
+      const path = join(directory, entry.name);
+      if (entry.isDirectory()) {
+        walk(path);
+        continue;
+      }
+      if (!/\.(ts|tsx|mjs|js|json|md)$/.test(entry.name)) continue;
+      const rel = relative(fileURLToPath(root), path);
+      if (rel === 'scripts/pricing.test.mjs') continue;
+      const text = readFileSync(path, 'utf8');
+      if (/multi[-\s]?marine/i.test(text)) problems.push(rel);
+    }
+  }
+  walk(fileURLToPath(root));
+  assert.deepEqual(problems, []);
+  assert.match(team.demoOwners[1].role, /^Multi-System Marine Specialist$/);
 });
 
 test('mechanic is not used as a title in the app', () => {
